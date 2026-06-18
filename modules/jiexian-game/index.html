@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>界线 · AI 时代学术诚信互动站</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="hero-line"></div>
+
+  <!-- ════════ 标题屏 ════════ -->
+  <section id="screen-title" class="screen active">
+    <div class="hero-bg plx" data-depth="14"></div>
+    <div class="hero-veil"></div>
+    <canvas class="fx-particles" data-count="40"></canvas>
+    <div class="title-box portal-title">
+      <p class="kicker">AI 时代学术诚信互动站</p>
+      <h1 class="logo">界<span class="logo-line"></span>线</h1>
+      <p class="intro">一个面向诚信教育申报的互动展厅。游戏、自测、案例、政策和寄语，都围绕同一个问题：AI 可以帮我到哪一步？</p>
+      <div class="portal-hero-actions">
+        <button id="btn-enter" class="btn-primary btn-enter">进入互动游戏</button>
+        <button class="btn-ghost btn-portal" data-panel="project">查看项目档案</button>
+      </div>
+      <ul class="meta">
+        <li>纯前端 · 可本地运行</li>
+        <li>匿名 · 不收集任何数据</li>
+        <li>游戏是展示板块之一</li>
+      </ul>
+      <div class="portal-grid" aria-label="总站功能入口">
+        <button class="portal-tile feature" data-panel="game">
+          <span class="portal-ico">游</span>
+          <strong>互动游戏</strong>
+          <small>进入校园地图，体验一学期里的 AI 使用选择。</small>
+        </button>
+        <button class="portal-tile" data-panel="quizHome">
+          <span class="portal-ico">测</span>
+          <strong>AI 使用自测</strong>
+          <small>从五个地点进入情景题，生成诚信使用画像。</small>
+        </button>
+        <button class="portal-tile" data-panel="cases">
+          <span class="portal-ico">案</span>
+          <strong>诚信案例</strong>
+          <small>用真实校园处境拆开“看似没事”的灰区。</small>
+        </button>
+        <button class="portal-tile" data-panel="policy">
+          <span class="portal-ico">规</span>
+          <strong>政策法律</strong>
+          <small>把规范翻译成学生能执行的边界清单。</small>
+        </button>
+        <button class="portal-tile" data-panel="message">
+          <span class="portal-ico">言</span>
+          <strong>留言寄语</strong>
+          <small>写下自己的 AI 使用承诺，生成本地寄语墙。</small>
+        </button>
+        <button class="portal-tile" data-panel="studio">
+          <span class="portal-ico">作</span>
+          <strong>创作后台</strong>
+          <small>本地 AI 内容生产管线，后续交给 Claude 审核。</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ AI 使用自测入口 ════════ -->
+  <section id="screen-quiz-home" class="screen">
+    <div class="screen-col-wide portal-page">
+      <button class="portal-back" data-back-title>返回首页</button>
+      <div class="archive-header">
+        <div class="archive-stamp">自测</div>
+        <div class="archive-title">AI 使用诚信自测</div>
+        <div class="archive-subtitle">五个地点 · 五种边界</div>
+      </div>
+      <p class="portal-lead">选择一个地点开始调查。完成五个维度后，可以在游戏里的档案馆看到完整画像和分享卡片。</p>
+      <div id="quiz-hub-grid" class="portal-card-grid"></div>
+      <div class="actions portal-actions">
+        <button class="btn-primary" id="btn-quiz-map">去校园地图</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 诚信案例 ════════ -->
+  <section id="screen-cases" class="screen">
+    <div class="screen-col-wide portal-page">
+      <button class="portal-back" data-back-title>返回首页</button>
+      <div class="archive-header">
+        <div class="archive-stamp">案例</div>
+        <div class="archive-title">诚信案例馆</div>
+        <div class="archive-subtitle">从具体处境看见边界</div>
+      </div>
+      <div id="case-grid" class="portal-card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ════════ 政策法律 ════════ -->
+  <section id="screen-policy" class="screen">
+    <div class="screen-col-wide portal-page">
+      <button class="portal-back" data-back-title>返回首页</button>
+      <div class="archive-header">
+        <div class="archive-stamp">规范</div>
+        <div class="archive-title">政策法律与使用边界</div>
+        <div class="archive-subtitle">把长规则变成可执行判断</div>
+      </div>
+      <div id="policy-list" class="policy-list"></div>
+    </div>
+  </section>
+
+  <!-- ════════ 留言寄语 ════════ -->
+  <section id="screen-message" class="screen">
+    <div class="screen-col-wide portal-page">
+      <button class="portal-back" data-back-title>返回首页</button>
+      <div class="archive-header">
+        <div class="archive-stamp">寄语</div>
+        <div class="archive-title">留言寄语墙</div>
+        <div class="archive-subtitle">只保存在你的设备里</div>
+      </div>
+      <div class="pledge-box">
+        <p class="portal-lead">写下一句你愿意遵守的 AI 使用边界。这里不联网、不上传，只存到本机浏览器。</p>
+        <div id="pledge-prompts" class="pledge-prompts"></div>
+        <textarea id="pledge-input" maxlength="80" placeholder="例如：我会核验 AI 给出的引用，不把它当作真实文献直接使用。"></textarea>
+        <div class="actions">
+          <button id="btn-pledge-add" class="btn-primary">加入寄语墙</button>
+          <button id="btn-pledge-clear" class="btn-ghost">清空本机寄语</button>
+        </div>
+      </div>
+      <div id="pledge-wall" class="pledge-wall"></div>
+    </div>
+  </section>
+
+  <!-- ════════ 项目档案 ════════ -->
+  <section id="screen-project" class="screen">
+    <div class="screen-col-wide portal-page">
+      <button class="portal-back" data-back-title>返回首页</button>
+      <div class="archive-header">
+        <div class="archive-stamp">档案</div>
+        <div class="archive-title">项目档案</div>
+        <div class="archive-subtitle">申报作品 · 制作记录 · 成果清单</div>
+      </div>
+      <div id="project-notes" class="portal-card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ════════ 创作后台 ════════ -->
+  <section id="screen-studio" class="screen">
+    <div class="screen-col-wide portal-page">
+      <button class="portal-back" data-back-title>返回首页</button>
+      <div class="archive-header">
+        <div class="archive-stamp">本地</div>
+        <div class="archive-title">创作后台</div>
+        <div class="archive-subtitle">AI 内容生产 · 人工确认 · Claude 审核</div>
+      </div>
+      <p class="portal-lead">这里是后续内容扩展的控制台雏形。Vertex 和 DeepSeek 只在本地脚本里读取环境变量，最终网页不携带 API key。</p>
+      <div id="studio-tasks" class="portal-card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ════════ 校园地图（主枢纽） ════════ -->
+  <section id="screen-map" class="screen">
+    <div class="map-viewport">
+      <div class="map-stage">
+        <img class="map-illus plx" data-depth="8" src="assets/map.png" alt="校园平面图">
+        <canvas class="fx-particles map-particles" data-count="36"></canvas>
+        <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-label="校园平面图">
+          <defs>
+            <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0b0b18"/>
+              <stop offset="0.55" stop-color="#101024"/>
+              <stop offset="1" stop-color="#0a0a14"/>
+            </linearGradient>
+            <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+              <path d="M80 0H0V80" fill="none" stroke="rgba(199,210,254,0.04)" stroke-width="1"/>
+            </pattern>
+            <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+              <stop offset="0.6" stop-color="rgba(0,0,0,0)"/>
+              <stop offset="1" stop-color="rgba(0,0,0,0.55)"/>
+            </radialGradient>
+            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="5"/>
+            </filter>
+          </defs>
+
+          <rect width="1600" height="900" fill="url(#mapBg)"/>
+          <rect width="1600" height="900" fill="url(#grid)"/>
+
+          <!-- 草坪 -->
+          <ellipse cx="700" cy="520" rx="250" ry="120" fill="rgba(199,210,254,0.03)"/>
+          <ellipse cx="1230" cy="810" rx="220" ry="90" fill="rgba(199,210,254,0.03)"/>
+          <ellipse cx="300" cy="170" rx="160" ry="80" fill="rgba(199,210,254,0.025)"/>
+
+          <!-- 道路 -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M 80,770 C 420,840 880,780 1260,640 S 1560,420 1580,330" stroke="rgba(255,255,255,0.06)" stroke-width="16"/>
+            <path d="M 80,770 C 420,840 880,780 1260,640 S 1560,420 1580,330" stroke="rgba(255,255,255,0.10)" stroke-width="1.5" stroke-dasharray="14 18"/>
+            <path d="M 360,830 C 420,640 480,460 460,300 S 380,120 300,60" stroke="rgba(255,255,255,0.05)" stroke-width="12"/>
+            <path d="M 700,820 C 740,640 780,420 880,260 S 1000,120 1060,80" stroke="rgba(255,255,255,0.05)" stroke-width="12"/>
+            <path d="M 180,300 C 480,330 800,360 1100,420 S 1380,540 1430,620" stroke="rgba(255,255,255,0.05)" stroke-width="12"/>
+          </g>
+
+          <!-- 树木 -->
+          <g fill="rgba(199,210,254,0.06)">
+            <circle cx="560" cy="700" r="9"/><circle cx="610" cy="730" r="7"/><circle cx="520" cy="760" r="8"/>
+            <circle cx="1050" cy="300" r="9"/><circle cx="1100" cy="260" r="7"/>
+            <circle cx="230" cy="430" r="8"/><circle cx="190" cy="470" r="6"/>
+            <circle cx="1320" cy="500" r="8"/><circle cx="1370" cy="460" r="6"/>
+            <circle cx="760" cy="120" r="8"/><circle cx="700" cy="90" r="6"/>
+            <circle cx="1480" cy="760" r="8"/><circle cx="120" cy="640" r="7"/>
+          </g>
+
+          <!-- 建筑（描线蓝图风） -->
+          <g fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.30)" stroke-width="1.5">
+            <!-- 宿舍楼群 -->
+            <rect x="276" y="528" width="120" height="64" rx="6"/>
+            <rect x="214" y="466" width="116" height="58" rx="6"/>
+            <rect x="320" y="610" width="104" height="52" rx="6"/>
+            <!-- 大学生活动中心 -->
+            <rect x="812" y="660" width="170" height="92" rx="10"/>
+            <circle cx="897" cy="706" r="26" fill="none" stroke="rgba(255,255,255,0.2)"/>
+            <!-- 实验楼 -->
+            <rect x="1168" y="270" width="130" height="74" rx="6"/>
+            <rect x="1206" y="226" width="54" height="44" rx="4"/>
+            <!-- 第一教学楼（L 形） -->
+            <rect x="648" y="192" width="150" height="62" rx="6"/>
+            <rect x="648" y="254" width="62" height="58" rx="6"/>
+            <!-- 自习室 -->
+            <rect x="548" y="368" width="92" height="56" rx="6"/>
+            <!-- 图书馆（地标） -->
+            <rect x="912" y="412" width="160" height="112" rx="8"/>
+            <line x1="932" y1="524" x2="932" y2="540" stroke="rgba(255,255,255,0.2)"/>
+            <line x1="972" y1="524" x2="972" y2="544" stroke="rgba(255,255,255,0.2)"/>
+            <line x1="1012" y1="524" x2="1012" y2="544" stroke="rgba(255,255,255,0.2)"/>
+            <line x1="1052" y1="524" x2="1052" y2="540" stroke="rgba(255,255,255,0.2)"/>
+            <!-- 人文楼 -->
+            <rect x="404" y="258" width="120" height="64" rx="6"/>
+            <!-- 信息楼 · 机房 -->
+            <rect x="1076" y="546" width="120" height="66" rx="6"/>
+            <!-- 第二教学楼 -->
+            <rect x="836" y="92" width="124" height="64" rx="6"/>
+            <!-- 行政楼 -->
+            <rect x="104" y="212" width="116" height="62" rx="6"/>
+            <!-- 档案馆 -->
+            <rect x="1352" y="612" width="116" height="74" rx="6"/>
+            <path d="M 1352,612 L 1410,584 L 1468,612" fill="none"/>
+          </g>
+
+          <!-- 建筑名 -->
+          <g fill="rgba(255,255,255,0.42)" font-size="17" text-anchor="middle" letter-spacing="2" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+            <text x="336" y="688">宿舍楼</text>
+            <text x="897" y="778">大学生活动中心</text>
+            <text x="1233" y="370">实验楼</text>
+            <text x="723" y="180">第一教学楼</text>
+            <text x="594" y="450">自习室</text>
+            <text x="992" y="572">图书馆</text>
+            <text x="464" y="348">人文楼</text>
+            <text x="1136" y="638">信息楼</text>
+            <text x="898" y="80">第二教学楼</text>
+            <text x="162" y="300">行政楼</text>
+            <text x="1410" y="712">档案馆</text>
+          </g>
+
+          <!-- 「界线」—— 贯穿校园的那条线 -->
+          <line x1="-20" y1="724" x2="1620" y2="252" stroke="#6366f1" stroke-width="7" opacity="0.30" filter="url(#softGlow)"/>
+          <line x1="-20" y1="724" x2="1620" y2="252" stroke="#c7d2fe" stroke-width="1.6" stroke-dasharray="10 16" class="map-line-anim"/>
+
+          <!-- 图签与指北针 -->
+          <g fill="rgba(255,255,255,0.30)" font-family="Georgia, 'Songti SC', serif">
+            <text x="64" y="848" font-size="20" letter-spacing="6">校园平面图</text>
+            <text x="64" y="872" font-size="12" letter-spacing="2" fill="rgba(255,255,255,0.18)">JIEXIAN · CAMPUS MAP</text>
+          </g>
+          <g transform="translate(1530,70)" stroke="rgba(255,255,255,0.3)" fill="none">
+            <circle r="22"/>
+            <path d="M 0,-14 L 5,8 L 0,3 L -5,8 Z" fill="rgba(255,255,255,0.4)" stroke="none"/>
+            <text y="-30" text-anchor="middle" font-size="13" fill="rgba(255,255,255,0.4)" stroke="none">N</text>
+          </g>
+
+          <rect width="1600" height="900" fill="url(#vignette)" pointer-events="none"/>
+        </svg>
+        <div id="map-markers" class="plx" data-depth="-16"></div>
+      </div>
+
+      <!-- HUD -->
+      <div class="map-hud-tl">
+        <span class="hud-logo">界<i></i>线</span>
+        <span class="hud-chip" id="week-chip"></span>
+      </div>
+      <div class="map-hud-tr">
+        <button id="btn-mute" class="hud-btn" title="音效开关">🔈</button>
+        <button id="btn-archive" class="hud-btn hud-btn-text">档案馆</button>
+      </div>
+      <div class="map-tracker" id="map-tracker"></div>
+      <div class="map-stats-wrap"><div id="map-stats"></div></div>
+      <p class="map-hint" id="map-hint">点击发光的标记 · 进入事件</p>
+    </div>
+  </section>
+
+  <!-- ════════ 地点场景（探索层） ════════ -->
+  <section id="screen-scene" class="screen">
+    <div class="scene-container">
+      <div class="scene-bg" id="scene-bg"></div>
+      <canvas class="fx-particles scene-particles" data-count="26" data-hue="warm"></canvas>
+      <button class="vn-exit" id="scene-exit" title="返回地图">✕</button>
+      <div class="scene-chip" id="scene-chip"></div>
+      <div id="scene-hotspots"></div>
+      <div class="scene-toast" id="scene-toast">
+        <p class="toast-from" id="toast-from"></p>
+        <p class="toast-text" id="toast-text"></p>
+        <button class="toast-btn" id="toast-btn">继续 →</button>
+      </div>
+      <p class="scene-hint">点击场景中发亮的人与物</p>
+    </div>
+  </section>
+
+  <!-- ════════ 支线快测 ════════ -->
+  <section id="screen-quiz" class="screen">
+    <div class="screen-col">
+      <p class="quiz-quest-label" id="quiz-quest-label"></p>
+      <div class="progress" id="progress-dots"></div>
+      <div id="q-card">
+        <div class="q-head">
+          <span id="q-scene" class="tag"></span>
+          <span id="q-step" class="step"></span>
+        </div>
+        <p id="q-text"></p>
+        <div id="q-options"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 支线结算 ════════ -->
+  <section id="screen-settle" class="screen">
+    <div class="screen-col settle-box">
+      <p class="kicker">支线调查完成</p>
+      <div class="settle-line"></div>
+      <h2 id="st-title"></h2>
+      <p class="settle-place" id="st-place"></p>
+      <div class="score-row"><span id="st-score">0</span><span class="score-unit">%</span></div>
+      <p id="st-tip" class="r-desc"></p>
+      <p id="st-progress" class="settle-progress"></p>
+      <div class="actions">
+        <button id="btn-settle-back" class="btn-primary">返回地图</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 主线 VN 场景 ════════ -->
+  <section id="screen-story" class="screen">
+    <div class="vn-container" id="vn-container">
+      <button class="vn-exit" id="vn-exit" title="返回地图">✕</button>
+      <div class="vn-bg" id="vn-bg"></div>
+      <div class="vn-stats" id="story-stats"></div>
+      <div class="vn-character" id="vn-character"></div>
+      <div class="vn-click-area" id="vn-click-area"></div>
+      <div class="vn-choices-layer hidden" id="s-choices"></div>
+
+      <div class="vn-dialogue-layer" id="vn-dialogue-layer">
+        <img id="vn-node-img" class="vn-node-img" src="" alt="scene" onerror="this.style.display='none'">
+        <div class="vn-name-plate" id="vn-name"></div>
+        <div class="vn-dialogue-box">
+          <div class="vn-text" id="vn-text"></div>
+          <div class="vn-next-indicator">▼</div>
+        </div>
+      </div>
+
+      <div class="vn-transition hidden" id="vn-transition">
+        <p class="qc-done">任 务 完 成</p>
+        <div class="vn-trans-text" id="vn-trans-text"></div>
+        <div class="vn-trans-conseq" id="s-consequence"></div>
+        <button id="btn-next" class="btn-sys-next">返回地图</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 学期结局 ════════ -->
+  <section id="screen-ending" class="screen">
+    <div class="screen-col">
+      <div class="archive-header">
+        <div class="archive-stamp">档案</div>
+        <div class="archive-title" id="e-name"></div>
+        <div class="archive-subtitle">综合评定归档记录</div>
+      </div>
+      <p id="e-desc" class="r-desc"></p>
+      <p id="e-epilogue" class="e-epilogue"></p>
+      <div class="stats stats-final" id="e-stats"></div>
+      <div class="recap">
+        <p class="recap-title">这学期的足迹</p>
+        <div id="e-recap"></div>
+        <p class="recap-legend">
+          <span class="recap-dot honest"></span>守线
+          <span class="recap-dot gray"></span>灰色地带
+          <span class="recap-dot risky"></span>越线
+        </p>
+      </div>
+      <div class="actions">
+        <button id="btn-ending-save" class="btn-ghost">保存卡片</button>
+        <button id="btn-ending-archive" class="btn-primary">收入档案 · 返回地图</button>
+      </div>
+      <p class="footer-note">《界线》· 诚信教育互动项目 · 每一种结局都来自真实的选择逻辑</p>
+    </div>
+  </section>
+
+  <!-- ════════ 档案馆 ════════ -->
+  <section id="screen-archive" class="screen">
+    <div class="screen-col-wide">
+      <div class="archive-header">
+        <div class="archive-stamp">机密</div>
+        <div class="archive-title">档 案 馆</div>
+        <div class="archive-subtitle">你留下的所有痕迹</div>
+      </div>
+
+      <div class="arch-section" id="arch-portrait"></div>
+
+      <div class="arch-section">
+        <p class="arch-sec-title">结局图鉴 <span class="arch-count" id="arch-end-count"></span></p>
+        <div id="ending-grid" class="ending-grid"></div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-reset-sem" class="btn-ghost">再过一个学期</button>
+        <button id="btn-arch-back" class="btn-primary">返回地图</button>
+      </div>
+      <button id="btn-wipe" class="btn-link">清空全部档案</button>
+      <p class="footer-note">《界线》· 诚信教育互动项目 · 档案只存在你自己的设备里</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- 任务横幅 -->
+<div id="quest-banner">
+  <div class="qb-inner">
+    <p class="qb-kicker" id="qb-kicker"></p>
+    <div class="qb-line"></div>
+    <h2 class="qb-title" id="qb-title"></h2>
+    <p class="qb-sub" id="qb-sub"></p>
+  </div>
+</div>
+
+<audio id="bgm" src="assets/bgm.wav" loop preload="auto"></audio>
+
+<script src="questions.js"></script>
+<script src="story.js"></script>
+<script src="world.js"></script>
+<script src="site-data.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+<script src="live.js"></script>
+<script src="cinematic.js"></script>
+</body>
+</html>

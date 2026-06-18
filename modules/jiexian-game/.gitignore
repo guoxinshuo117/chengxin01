@@ -1,0 +1,11 @@
+.env
+.env.*
+*.env
+secrets/
+.local/
+*_key*
+*apikey*
+*api_key*
+*.bak-*
+portal-check.png
+

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>界线 · AI 时代学术诚信教育平台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="shell-header">
+    <a class="brand" href="#top" aria-label="返回首页"><span>界</span><i></i><span>线</span></a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="#start">开始</a>
+      <a href="#learn">边界</a>
+      <a href="#modules">板块</a>
+      <a href="#feedback">反馈</a>
+      <a href="#privacy">隐私</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AI 时代学术诚信教育平台</p>
+        <h1>AI 可以帮我到哪一步？</h1>
+        <p class="hero-lead">《界线》面向学生开放：用自测、案例、政策边界和互动游戏，帮助你判断“合理辅助”和“学术不端”之间的那条线。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="modules/quiz/index.html">开始匿名自测</a>
+          <a class="btn secondary" href="modules/jiexian-game/index.html">进入互动游戏</a>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <p class="panel-kicker">开放版说明</p>
+        <ul id="principle-list"></ul>
+      </aside>
+    </section>
+
+    <section id="start" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Start Here</p>
+        <h2>三分钟开始</h2>
+        <p>不需要登录，不默认收集姓名学号。你可以先做自测，也可以直接进入游戏体验一个学期里的选择；当前 GitHub 公开版不集中收集数据。</p>
+      </div>
+      <div id="path-grid" class="path-grid"></div>
+    </section>
+
+    <section id="privacy" class="privacy-band">
+      <div>
+        <p class="eyebrow">Privacy First</p>
+        <h2>默认匿名，最小化收集</h2>
+        <p>当前 GitHub Pages 公开版不接入集中数据后端。自测、留言和反馈只在你的浏览器本机生成或暂存；后续若接入 Google Apps Script / Sheets，会在页面重新说明字段、用途和保存位置。</p>
+      </div>
+      <ul>
+        <li>不默认收姓名、学号、手机号</li>
+        <li>当前不上传学生提交数据</li>
+        <li>GitHub Pages 可能为安全目的记录访问 IP</li>
+      </ul>
+    </section>
+
+    <section id="learn" class="section split">
+      <div class="section-head compact">
+        <p class="eyebrow">Boundary Guide</p>
+        <h2>先记住这几条</h2>
+        <p>AI 工具本身不是问题，问题在于是否替代了你的学习成果、是否隐瞒了工具参与、是否没有核验事实。</p>
+      </div>
+      <div id="guide-list" class="guide-list"></div>
+    </section>
+
+    <section id="modules" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Explore</p>
+        <h2>开放板块</h2>
+        <p>这些板块共同组成一次完整的诚信教育活动：认知、体验、查证、表达、反馈。</p>
+      </div>
+      <div id="module-grid" class="module-grid"></div>
+    </section>
+
+    <section id="feedback" class="section feedback-section">
+      <div class="section-head">
+        <p class="eyebrow">Anonymous Feedback</p>
+        <h2>匿名反馈与调研</h2>
+        <p>告诉我们：哪些 AI 使用场景最让你拿不准？当前公开版会把反馈暂存在本机浏览器，不会上传到集中表格。</p>
+      </div>
+      <form id="feedback-form" class="feedback-form">
+        <input class="hp-field" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true">
+        <div class="form-grid">
+          <label>年级段
+            <select name="gradeBand">
+              <option value="">不填写</option>
+              <option>大一</option>
+              <option>大二</option>
+              <option>大三</option>
+              <option>大四及以上</option>
+              <option>研究生</option>
+            </select>
+          </label>
+          <label>学院/专业方向
+            <input name="college" maxlength="40" placeholder="可选，避免过细身份信息">
+          </label>
+        </div>
+        <label>你最想讨论的 AI 使用边界
+          <textarea name="feedback" maxlength="600" required placeholder="例如：AI 帮我改论文语言，到什么程度需要说明？"></textarea>
+        </label>
+        <label>自愿联系方式
+          <input name="contact" maxlength="80" placeholder="可选，仅用于后续访谈或活动联系">
+        </label>
+        <label class="check-row">
+          <input name="consent" type="checkbox" required>
+          <span>我知道当前公开版不会集中上传反馈；若未来启用后端收集，将另行说明用途和保存位置。</span>
+        </label>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">提交匿名反馈</button>
+          <span id="feedback-status" class="form-status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>《界线》AI 时代学术诚信教育平台</span>
+    <span>GitHub Pages 静态公开版 · 后续可接入匿名数据后端</span>
+  </footer>
+
+  <script src="data/site.config.js"></script>
+  <script src="data/collection.config.js"></script>
+  <script src="modules/shared/submit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

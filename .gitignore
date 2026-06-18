@@ -1,0 +1,32 @@
+.env
+.env.*
+*.env
+secrets/
+.secrets/
+.local/
+*_key*
+*apikey*
+*api_key*
+node_modules/
+__pycache__/
+*.pyc
+dist/
+build/
+.DS_Store
+Thumbs.db
+
+# Local working artifacts and unpublished AI drafts
+content/drafts/*
+!content/drafts/.gitkeep
+ai-workflow/inbox/*
+ai-workflow/review-package/*
+!ai-workflow/inbox/.gitkeep
+!ai-workflow/review-package/.gitkeep
+
+# Local screenshots and test captures
+screenshots/
+test-results/
+playwright-report/
+*.screenshot.png
+*.capture.png
+*.log

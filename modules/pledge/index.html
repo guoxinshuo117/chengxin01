@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>留言寄语 · 界线</title>
+  <link rel="stylesheet" href="../shared/module.css">
+</head>
+<body>
+  <main class="module-shell">
+    <header class="module-topbar">
+      <a class="brand-mini" href="../../index.html"><span>界</span><i></i><span>线</span></a>
+      <nav class="nav-actions">
+        <a class="nav-pill" href="../../index.html#modules">返回总站</a>
+        <a class="nav-pill" href="../jiexian-game/index.html">互动游戏</a>
+      </nav>
+    </header>
+    <section class="module-hero">
+      <p class="eyebrow">Pledge</p>
+      <h1>留言寄语</h1>
+      <p class="lead">匿名写下你的 AI 使用承诺或困惑。提交内容用于诚信教育活动汇总；公开展示前应由项目组人工筛选。</p>
+    </section>
+    <section class="form-panel">
+      <input id="pledge-website" class="hp-field" type="text" autocomplete="off" tabindex="-1" aria-hidden="true">
+      <textarea id="pledge-input" maxlength="100" placeholder="写一句你愿意遵守的 AI 使用边界。"></textarea>
+      <div class="module-grid two">
+        <label>年级段
+          <select id="pledge-grade">
+            <option value="">不填写</option>
+            <option>大一</option>
+            <option>大二</option>
+            <option>大三</option>
+            <option>大四及以上</option>
+            <option>研究生</option>
+          </select>
+        </label>
+        <label>自愿联系方式
+          <input id="pledge-contact" maxlength="80" placeholder="可选，仅用于后续访谈或活动联系">
+        </label>
+      </div>
+      <label class="check-row">
+        <input id="pledge-consent" type="checkbox">
+        <span>我知道寄语默认匿名收集，用于诚信教育活动展示和项目改进。</span>
+      </label>
+      <div class="button-row">
+        <button class="module-btn primary" id="pledge-add">加入寄语墙</button>
+        <button class="module-btn" id="pledge-clear">清空本机寄语</button>
+        <span id="pledge-status" class="form-status"></span>
+      </div>
+    </section>
+    <section id="pledge-grid" class="module-grid three" style="margin-top:14px"></section>
+  </main>
+  <script src="../../data/collection.config.js"></script>
+  <script src="../shared/module.js"></script>
+  <script src="../shared/submit.js"></script>
+  <script src="module.js"></script>
+</body>
+</html>

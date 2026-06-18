@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 使用自测 · 界线</title>
+  <link rel="stylesheet" href="../shared/module.css">
+</head>
+<body>
+  <main class="module-shell">
+    <header class="module-topbar">
+      <a class="brand-mini" href="../../index.html"><span>界</span><i></i><span>线</span></a>
+      <nav class="nav-actions">
+        <a class="nav-pill" href="../../index.html#modules">返回总站</a>
+        <a class="nav-pill" href="../jiexian-game/index.html">互动游戏</a>
+      </nav>
+    </header>
+    <section class="module-hero">
+      <p class="eyebrow">Anonymous Quiz</p>
+      <h1>AI 使用诚信自测</h1>
+      <p class="lead">匿名完成情景题，查看你的 AI 使用边界画像。结果会以汇总形式用于诚信教育项目改进，不默认收集姓名或学号。</p>
+    </section>
+
+    <section id="quiz-intro" class="form-panel">
+      <div class="module-grid two">
+        <label>年级段
+          <select id="grade-band">
+            <option value="">不填写</option>
+            <option>大一</option>
+            <option>大二</option>
+            <option>大三</option>
+            <option>大四及以上</option>
+            <option>研究生</option>
+          </select>
+        </label>
+        <label>学院/专业方向
+          <input id="college" maxlength="40" placeholder="可选，避免过细身份信息">
+        </label>
+      </div>
+      <label class="check-row">
+        <input id="quiz-consent" type="checkbox">
+        <span>我知道本自测默认匿名收集，用于诚信教育项目改进和调研汇总。</span>
+      </label>
+      <input id="quiz-website" class="hp-field" type="text" autocomplete="off" tabindex="-1" aria-hidden="true">
+      <div class="button-row">
+        <button class="module-btn primary" id="quiz-start">开始自测</button>
+        <span id="quiz-start-status" class="form-status"></span>
+      </div>
+    </section>
+
+    <section id="quiz-card" class="module-card quiz-card hidden">
+      <div class="quiz-progress"><span id="quiz-step"></span><span id="quiz-dimension"></span></div>
+      <h2 id="quiz-question"></h2>
+      <div id="quiz-options" class="option-list"></div>
+    </section>
+
+    <section id="quiz-result" class="module-card result-card hidden">
+      <p class="eyebrow">Result</p>
+      <h2 id="result-title"></h2>
+      <p id="result-desc"></p>
+      <div id="score-grid" class="score-grid"></div>
+      <div class="button-row">
+        <button class="module-btn primary" id="quiz-submit">提交匿名结果</button>
+        <button class="module-btn" id="quiz-restart">重新自测</button>
+        <span id="quiz-submit-status" class="form-status"></span>
+      </div>
+    </section>
+  </main>
+  <script src="../../content/published/questions.js"></script>
+  <script src="../../data/collection.config.js"></script>
+  <script src="../shared/module.js"></script>
+  <script src="../shared/submit.js"></script>
+  <script src="module.js"></script>
+</body>
+</html>
