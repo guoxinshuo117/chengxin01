@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="高压物理论文撤稿案例配图">
+  <defs><radialGradient id="core" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#f8ffb8"/><stop offset=".38" stop-color="#63e6ff"/><stop offset="1" stop-color="#08111d"/></radialGradient></defs>
+  <rect width="1200" height="720" fill="#08111d"/>
+  <circle cx="600" cy="305" r="240" fill="url(#core)" opacity=".92"/>
+  <g fill="none" stroke="#9be7ff" stroke-opacity=".36">
+    <ellipse cx="600" cy="310" rx="390" ry="125" stroke-width="5"/>
+    <ellipse cx="600" cy="310" rx="390" ry="125" stroke-width="5" transform="rotate(55 600 310)"/>
+    <ellipse cx="600" cy="310" rx="390" ry="125" stroke-width="5" transform="rotate(-55 600 310)"/>
+  </g>
+  <rect x="210" y="490" width="780" height="110" rx="20" fill="#10293a" stroke="#8be9ff" stroke-opacity=".35"/>
+  <path d="M270 550 H505 l50-55 80 110 60-84 42 29 h190" fill="none" stroke="#ffcf7a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M510 130 l180 360" stroke="#ff6b7a" stroke-width="18" stroke-linecap="round" opacity=".86"/>
+  <text x="210" y="665" fill="#d8faff" font-size="36" font-family="Arial, sans-serif">Retraction and data integrity</text>
+</svg>

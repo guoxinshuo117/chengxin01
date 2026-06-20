@@ -13,154 +13,42 @@
 
   <!-- ════════ 标题屏 ════════ -->
   <section id="screen-title" class="screen active">
+    <a class="game-exit game-exit-title" href="../../index.html" aria-label="退出游戏">退出游戏</a>
     <div class="hero-bg plx" data-depth="14"></div>
     <div class="hero-veil"></div>
     <canvas class="fx-particles" data-count="40"></canvas>
     <div class="title-box portal-title">
       <p class="kicker">AI 时代学术诚信互动站</p>
       <h1 class="logo">界<span class="logo-line"></span>线</h1>
-      <p class="intro">一个面向诚信教育申报的互动展厅。游戏、自测、案例、政策和寄语，都围绕同一个问题：AI 可以帮我到哪一步？</p>
-      <div class="portal-hero-actions">
-        <button id="btn-enter" class="btn-primary btn-enter">进入互动游戏</button>
-        <button class="btn-ghost btn-portal" data-panel="project">查看项目档案</button>
+      <p class="intro">一个白天校园里的学术诚信互动任务。你会在地图、人物对话和场景弹窗中判断：AI 可以帮我到哪一步？</p>
+            <div class="portal-hero-actions">
+        <button id="btn-enter" class="btn-primary btn-enter">进入白天校园</button>
+        <a class="btn-ghost btn-portal" href="../../index.html">返回总站</a>
       </div>
       <ul class="meta">
-        <li>纯前端 · 可本地运行</li>
-        <li>匿名 · 不收集任何数据</li>
-        <li>游戏是展示板块之一</li>
+        <li>日景校园 · 场景内答题</li>
+        <li>人物立绘 · 本机存档</li>
+        <li>不开放项目档案入口</li>
       </ul>
-      <div class="portal-grid" aria-label="总站功能入口">
+      <div class="portal-grid" aria-label="游戏入口">
         <button class="portal-tile feature" data-panel="game">
           <span class="portal-ico">游</span>
           <strong>互动游戏</strong>
-          <small>进入校园地图，体验一学期里的 AI 使用选择。</small>
+          <small>进入校园地图，在人物对话中完成 AI 使用边界判断。</small>
         </button>
-        <button class="portal-tile" data-panel="quizHome">
+        <a class="portal-tile" href="../quiz/index.html">
           <span class="portal-ico">测</span>
-          <strong>AI 使用自测</strong>
-          <small>从五个地点进入情景题，生成诚信使用画像。</small>
-        </button>
-        <button class="portal-tile" data-panel="cases">
-          <span class="portal-ico">案</span>
-          <strong>诚信案例</strong>
-          <small>用真实校园处境拆开“看似没事”的灰区。</small>
-        </button>
-        <button class="portal-tile" data-panel="policy">
-          <span class="portal-ico">规</span>
-          <strong>政策法律</strong>
-          <small>把规范翻译成学生能执行的边界清单。</small>
-        </button>
-        <button class="portal-tile" data-panel="message">
-          <span class="portal-ico">言</span>
-          <strong>留言寄语</strong>
-          <small>写下自己的 AI 使用承诺，生成本地寄语墙。</small>
-        </button>
-        <button class="portal-tile" data-panel="studio">
-          <span class="portal-ico">作</span>
-          <strong>创作后台</strong>
-          <small>本地 AI 内容生产管线，后续交给 Claude 审核。</small>
-        </button>
+          <strong>权威自测</strong>
+          <small>回到总站自测模块，完成 12 道带来源题。</small>
+        </a>
       </div>
     </div>
   </section>
-
-  <!-- ════════ AI 使用自测入口 ════════ -->
-  <section id="screen-quiz-home" class="screen">
-    <div class="screen-col-wide portal-page">
-      <button class="portal-back" data-back-title>返回首页</button>
-      <div class="archive-header">
-        <div class="archive-stamp">自测</div>
-        <div class="archive-title">AI 使用诚信自测</div>
-        <div class="archive-subtitle">五个地点 · 五种边界</div>
-      </div>
-      <p class="portal-lead">选择一个地点开始调查。完成五个维度后，可以在游戏里的档案馆看到完整画像和分享卡片。</p>
-      <div id="quiz-hub-grid" class="portal-card-grid"></div>
-      <div class="actions portal-actions">
-        <button class="btn-primary" id="btn-quiz-map">去校园地图</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════ 诚信案例 ════════ -->
-  <section id="screen-cases" class="screen">
-    <div class="screen-col-wide portal-page">
-      <button class="portal-back" data-back-title>返回首页</button>
-      <div class="archive-header">
-        <div class="archive-stamp">案例</div>
-        <div class="archive-title">诚信案例馆</div>
-        <div class="archive-subtitle">从具体处境看见边界</div>
-      </div>
-      <div id="case-grid" class="portal-card-grid"></div>
-    </div>
-  </section>
-
-  <!-- ════════ 政策法律 ════════ -->
-  <section id="screen-policy" class="screen">
-    <div class="screen-col-wide portal-page">
-      <button class="portal-back" data-back-title>返回首页</button>
-      <div class="archive-header">
-        <div class="archive-stamp">规范</div>
-        <div class="archive-title">政策法律与使用边界</div>
-        <div class="archive-subtitle">把长规则变成可执行判断</div>
-      </div>
-      <div id="policy-list" class="policy-list"></div>
-    </div>
-  </section>
-
-  <!-- ════════ 留言寄语 ════════ -->
-  <section id="screen-message" class="screen">
-    <div class="screen-col-wide portal-page">
-      <button class="portal-back" data-back-title>返回首页</button>
-      <div class="archive-header">
-        <div class="archive-stamp">寄语</div>
-        <div class="archive-title">留言寄语墙</div>
-        <div class="archive-subtitle">只保存在你的设备里</div>
-      </div>
-      <div class="pledge-box">
-        <p class="portal-lead">写下一句你愿意遵守的 AI 使用边界。这里不联网、不上传，只存到本机浏览器。</p>
-        <div id="pledge-prompts" class="pledge-prompts"></div>
-        <textarea id="pledge-input" maxlength="80" placeholder="例如：我会核验 AI 给出的引用，不把它当作真实文献直接使用。"></textarea>
-        <div class="actions">
-          <button id="btn-pledge-add" class="btn-primary">加入寄语墙</button>
-          <button id="btn-pledge-clear" class="btn-ghost">清空本机寄语</button>
-        </div>
-      </div>
-      <div id="pledge-wall" class="pledge-wall"></div>
-    </div>
-  </section>
-
-  <!-- ════════ 项目档案 ════════ -->
-  <section id="screen-project" class="screen">
-    <div class="screen-col-wide portal-page">
-      <button class="portal-back" data-back-title>返回首页</button>
-      <div class="archive-header">
-        <div class="archive-stamp">档案</div>
-        <div class="archive-title">项目档案</div>
-        <div class="archive-subtitle">申报作品 · 制作记录 · 成果清单</div>
-      </div>
-      <div id="project-notes" class="portal-card-grid"></div>
-    </div>
-  </section>
-
-  <!-- ════════ 创作后台 ════════ -->
-  <section id="screen-studio" class="screen">
-    <div class="screen-col-wide portal-page">
-      <button class="portal-back" data-back-title>返回首页</button>
-      <div class="archive-header">
-        <div class="archive-stamp">本地</div>
-        <div class="archive-title">创作后台</div>
-        <div class="archive-subtitle">AI 内容生产 · 人工确认 · Claude 审核</div>
-      </div>
-      <p class="portal-lead">这里是后续内容扩展的控制台雏形。Vertex 和 DeepSeek 只在本地脚本里读取环境变量，最终网页不携带 API key。</p>
-      <div id="studio-tasks" class="portal-card-grid"></div>
-    </div>
-  </section>
-
   <!-- ════════ 校园地图（主枢纽） ════════ -->
   <section id="screen-map" class="screen">
     <div class="map-viewport">
       <div class="map-stage">
-        <img class="map-illus plx" data-depth="8" src="assets/map.png" alt="校园平面图">
+        <img class="map-illus plx" data-depth="8" src="assets/map_day_campus.png" alt="白天校园平面图">
         <canvas class="fx-particles map-particles" data-count="36"></canvas>
         <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-label="校园平面图">
           <defs>
@@ -287,6 +175,7 @@
       <div class="map-hud-tr">
         <button id="btn-mute" class="hud-btn" title="音效开关">🔈</button>
         <button id="btn-archive" class="hud-btn hud-btn-text">档案馆</button>
+        <a class="hud-btn hud-btn-text game-exit-map" href="../../index.html" aria-label="退出到主页">退出到主页</a>
       </div>
       <div class="map-tracker" id="map-tracker"></div>
       <div class="map-stats-wrap"><div id="map-stats"></div></div>
@@ -299,13 +188,24 @@
     <div class="scene-container">
       <div class="scene-bg" id="scene-bg"></div>
       <canvas class="fx-particles scene-particles" data-count="26" data-hue="warm"></canvas>
-      <button class="vn-exit" id="scene-exit" title="返回地图">✕</button>
+      <button class="vn-exit" id="scene-exit" title="返回地图" aria-label="返回地图">✕</button>
       <div class="scene-chip" id="scene-chip"></div>
       <div id="scene-hotspots"></div>
       <div class="scene-toast" id="scene-toast">
         <p class="toast-from" id="toast-from"></p>
         <p class="toast-text" id="toast-text"></p>
         <button class="toast-btn" id="toast-btn">继续 →</button>
+      </div>
+      <div class="scene-quiz-panel hidden" id="scene-quiz-panel">
+        <div class="scene-quiz-head">
+          <div>
+            <p class="toast-from" id="scene-quiz-label"></p>
+            <h2 id="scene-quiz-question"></h2>
+          </div>
+          <button class="scene-quiz-close" id="scene-quiz-close" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="progress" id="scene-quiz-progress"></div>
+        <div id="scene-quiz-options"></div>
       </div>
       <p class="scene-hint">点击场景中发亮的人与物</p>
     </div>
@@ -425,6 +325,7 @@
   </section>
 
 </main>
+<div id="debug-coords" class="debug-coords" hidden></div>
 
 <!-- 任务横幅 -->
 <div id="quest-banner">
@@ -448,3 +349,7 @@
 <script src="cinematic.js"></script>
 </body>
 </html>
+
+
+
+

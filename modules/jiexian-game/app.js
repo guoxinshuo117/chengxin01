@@ -129,7 +129,8 @@ const screens = {
 };
 
 function show(name) {
-  Object.values(screens).forEach(s => s.classList.remove("active"));
+  Object.values(screens).filter(Boolean).forEach(s => s.classList.remove("active"));
+  if (!screens[name]) return;
   screens[name].classList.add("active");
   window.scrollTo(0, 0);
 }
@@ -305,6 +306,7 @@ function renderStats(el, state, changed) {
 
 // ============ 地图枢纽 ============
 function showMap() {
+  closeSceneQuiz();
   renderMap();
   show("map");
 }
@@ -411,7 +413,9 @@ window.FIG_SVG = FIG_SVG;
 // 场景里的人物：有立绘用立绘（透明 PNG），缺图自动回退剪影
 function npcFigHTML(npc) {
   if (npc && npc.sprite) {
-    return '<span class="hs-fig hs-fig-real"><img class="hs-fig-pic" src="' + npc.sprite +
+    const scale = Number(npc.scale || 1);
+    const scaleStyle = Number.isFinite(scale) && scale !== 1 ? ' style="--npc-scale:' + scale + '"' : '';
+    return '<span class="hs-fig hs-fig-real"' + scaleStyle + '><img class="hs-fig-pic" src="' + npc.sprite +
       '" alt="" onerror="this.parentNode.innerHTML=window.FIG_SVG"></span>';
   }
   return '<span class="hs-fig">' + FIG_SVG + '</span>';
@@ -598,6 +602,7 @@ document.getElementById("toast-btn").addEventListener("click", () => {
 });
 
 document.getElementById("scene-bg").addEventListener("click", hideToast);
+document.getElementById("scene-quiz-close")?.addEventListener("click", closeSceneQuiz);
 
 document.getElementById("scene-exit").addEventListener("click", () => {
   sfx.tap();
@@ -626,11 +631,70 @@ function beginSideQuiz(sq) {
   answers = [];
   const pool = QUESTIONS.filter(q => q.dimension === sq.dim);
   selectedQuestions = shuffle(pool).slice(0, sq.pick).map(q => ({ ...q, options: shuffle(q.options) }));
+  const panel = document.getElementById("scene-quiz-panel");
+  if (panel) {
+    renderSceneQuestion();
+    panel.classList.remove("hidden");
+    return;
+  }
   document.getElementById("quiz-quest-label").textContent = sq.npc.name + " · " + sq.place;
   renderQuestion();
   show("quiz");
 }
 
+function renderSceneQuestion() {
+  const q = selectedQuestions[current];
+  const label = document.getElementById("scene-quiz-label");
+  const title = document.getElementById("scene-quiz-question");
+  const progress = document.getElementById("scene-quiz-progress");
+  const box = document.getElementById("scene-quiz-options");
+  if (!q || !label || !title || !progress || !box) return;
+
+  label.textContent = curSide.npc.name + " · " + curSide.place + " · " + (current + 1) + " / " + selectedQuestions.length;
+  title.textContent = q.text;
+  progress.innerHTML = "";
+  for (let i = 0; i < selectedQuestions.length; i++) {
+    const dot = document.createElement("div");
+    dot.className = "progress-dot" + (i < current ? " filled" : "") + (i === current ? " active" : "");
+    progress.appendChild(dot);
+  }
+  box.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "scene-option";
+    btn.type = "button";
+    btn.innerHTML = '<span class="opt-letter">' + "ABCD"[i] + '</span><span class="opt-text">' + opt.label + '</span>';
+    btn.addEventListener("click", () => pickSceneOption(i, btn));
+    box.appendChild(btn);
+  });
+}
+
+function pickSceneOption(i, btn) {
+  if (locked) return;
+  locked = true;
+  sfx.tap();
+  btn.classList.add("picked");
+  document.querySelectorAll(".scene-option").forEach(opt => {
+    if (opt !== btn) opt.classList.add("dimmed");
+  });
+  answers[current] = i;
+  setTimeout(() => {
+    locked = false;
+    current++;
+    if (current >= selectedQuestions.length) {
+      const panel = document.getElementById("scene-quiz-panel");
+      if (panel) panel.classList.add("hidden");
+      settleSide();
+    } else {
+      renderSceneQuestion();
+    }
+  }, 360);
+}
+
+function closeSceneQuiz() {
+  const panel = document.getElementById("scene-quiz-panel");
+  if (panel) panel.classList.add("hidden");
+}
 function getSceneIcon(scene) {
   if (scene.includes("阅读") || scene.includes("复习") || scene.includes("慕课")) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>';
@@ -1474,6 +1538,33 @@ muteBtn.addEventListener("click", () => {
   sfx.tap();
 });
 
+
+// ============ 坐标调试（?debug=coords） ============
+const coordDebugEnabled = new URLSearchParams(window.location.search).get("debug") === "coords";
+
+function setupCoordDebug() {
+  const panel = document.getElementById("debug-coords");
+  if (!coordDebugEnabled || !panel) return;
+  panel.hidden = false;
+
+  function bindCoordProbe(selector, label) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    el.addEventListener("mousemove", event => {
+      const rect = el.getBoundingClientRect();
+      const x = clamp((event.clientX - rect.left) / rect.width * 100);
+      const y = clamp((event.clientY - rect.top) / rect.height * 100);
+      panel.textContent = label + "  x:" + x.toFixed(1) + "  y:" + y.toFixed(1);
+    });
+    el.addEventListener("mouseleave", () => {
+      panel.textContent = label + "  move cursor over map/scene";
+    });
+  }
+
+  bindCoordProbe(".map-stage", "map");
+  bindCoordProbe(".scene-container", "scene");
+  panel.textContent = "coords debug enabled";
+}
 // ============ 入口 ============
 document.querySelectorAll("[data-panel]").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -1498,14 +1589,15 @@ document.getElementById("btn-enter").addEventListener("click", () => {
   showMap();
 });
 
-document.getElementById("btn-quiz-map").addEventListener("click", () => {
+document.getElementById("btn-quiz-map")?.addEventListener("click", () => {
   ensureAudio();
   sfx.tap();
   showMap();
 });
 
-document.getElementById("btn-pledge-add").addEventListener("click", () => {
+document.getElementById("btn-pledge-add")?.addEventListener("click", () => {
   const input = document.getElementById("pledge-input");
+  if (!input) return;
   const text = input.value.trim().replace(/\s+/g, " ");
   if (!text) return;
   const items = [text, ...readPledges()].slice(0, 12);
@@ -1515,13 +1607,14 @@ document.getElementById("btn-pledge-add").addEventListener("click", () => {
   sfx.pick();
 });
 
-document.getElementById("btn-pledge-clear").addEventListener("click", () => {
+document.getElementById("btn-pledge-clear")?.addEventListener("click", () => {
   writePledges([]);
   renderPledges();
   sfx.tap();
 });
 
 (function init() {
+  setupCoordDebug();
   renderPortal();
   renderMute();
   const hasProgress = save.mainIdx > 0 || Object.keys(save.sideDone).length > 0 || save.endings.length > 0;
@@ -1529,3 +1622,10 @@ document.getElementById("btn-pledge-clear").addEventListener("click", () => {
     document.getElementById("btn-enter").textContent = "继续这学期";
   }
 })();
+
+
+
+
+
+
+

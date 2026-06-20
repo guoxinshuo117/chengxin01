@@ -1,463 +1,194 @@
-// Auto-filled from reviewed local AI draft. Do not put API keys here.
 window.JIEXIAN_QUESTIONS = [
   {
-    "scene": "学习场景",
-    "dimension": "learn",
-    "text": "你在准备课程论文时，使用AI生成了一段关于某个理论的定义和解释，但你没有完全理解其中的含义。你会：",
-    "options": [
-      {
-        "label": "直接复制粘贴AI生成的内容到论文中，并注明引用自AI",
-        "score": 1
-      },
-      {
-        "label": "将AI生成的内容作为参考，但用自己的话重新组织，并补充其他来源的阅读",
-        "score": 3
-      },
-      {
-        "label": "完全依赖AI生成的内容，不进行任何修改或查证",
-        "score": 0
-      },
-      {
-        "label": "使用AI生成的内容作为初稿，但未注明来源，仅调整部分措辞",
-        "score": 2
-      }
+    id: "q01",
+    scene: "文献阅读",
+    dimension: "learn",
+    text: "AI 给你总结了一篇英文论文，并列出几个关键结论。最稳妥的下一步是什么？",
+    sourceTitle: "Guidance for generative AI in education and research",
+    sourceOrg: "UNESCO",
+    sourceUrl: "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research",
+    basis: "生成式 AI 输出需要人工核验，学习者应保持批判性判断。",
+    options: [
+      { label: "把结论当作原文观点直接写进作业。", score: 0 },
+      { label: "只看 AI 摘要，不再打开论文。", score: 1 },
+      { label: "回到论文原文核对结论、方法和页码，再决定是否引用。", score: 3 },
+      { label: "让 AI 再总结一次，两个摘要一致就采用。", score: 1 }
     ]
   },
   {
-    "scene": "写作场景",
-    "dimension": "write",
-    "text": "你被要求写一篇个人反思文章，你使用了AI来生成大部分内容，但加入了一些个人经历。你会：",
-    "options": [
-      {
-        "label": "在提交时声明AI辅助，但未具体说明使用程度",
-        "score": 2
-      },
-      {
-        "label": "完全由自己撰写，仅用AI检查语法",
-        "score": 3
-      },
-      {
-        "label": "直接提交AI生成的文本，认为个人经历修改后不算抄袭",
-        "score": 0
-      },
-      {
-        "label": "使用AI生成大纲和部分段落，但未告知老师",
-        "score": 1
-      }
+    id: "q02",
+    scene: "引用核验",
+    dimension: "learn",
+    text: "AI 生成了一组看起来很真实的参考文献。你应该如何处理？",
+    sourceTitle: "Citing generative AI",
+    sourceOrg: "MLA Style Center",
+    sourceUrl: "https://style.mla.org/citing-generative-ai/",
+    basis: "引用应能被读者追溯；AI 生成内容和真实来源需要区分。",
+    options: [
+      { label: "全部复制到参考文献列表。", score: 0 },
+      { label: "只保留标题像真的文献。", score: 0 },
+      { label: "逐条检索原文，找不到的删除或改为说明 AI 辅助过程。", score: 3 },
+      { label: "把作者姓名删掉，避免被发现。", score: 0 }
     ]
   },
   {
-    "scene": "编程场景",
-    "dimension": "code",
-    "text": "你在编程作业中遇到一个复杂算法，你用AI生成了核心代码，但未理解其逻辑。你会：",
-    "options": [
-      {
-        "label": "提交AI生成的代码，并添加注释说明来源",
-        "score": 2
-      },
-      {
-        "label": "自己尝试理解算法后重写，仅将AI作为参考",
-        "score": 3
-      },
-      {
-        "label": "直接提交AI生成的代码，未做任何修改",
-        "score": 0
-      },
-      {
-        "label": "使用AI生成代码，但修改变量名和注释以掩饰来源",
-        "score": 1
-      }
+    id: "q03",
+    scene: "课堂反思",
+    dimension: "write",
+    text: "课程要求提交个人学习反思。你想用 AI 帮忙，哪种做法更符合诚信边界？",
+    sourceTitle: "Guidance for generative AI in education and research",
+    sourceOrg: "UNESCO",
+    sourceUrl: "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research",
+    basis: "AI 不应替代学习者的真实表达和能力形成。",
+    options: [
+      { label: "让 AI 代写一篇，再改几个词。", score: 0 },
+      { label: "自己先写，再让 AI 帮忙检查语病，并保留原意。", score: 3 },
+      { label: "让 AI 编一个更感人的个人经历。", score: 0 },
+      { label: "把同学的反思交给 AI 改写成自己的。", score: 0 }
     ]
   },
   {
-    "scene": "考试场景",
-    "dimension": "exam",
-    "text": "在线开卷考试中，你发现可以用AI快速找到答案，但题目要求独立完成。你会：",
-    "options": [
-      {
-        "label": "使用AI搜索答案，但认为开卷考试允许使用任何工具",
-        "score": 1
-      },
-      {
-        "label": "完全依靠自己的知识作答，不使用AI",
-        "score": 3
-      },
-      {
-        "label": "使用AI生成答案并直接复制，认为不会被发现",
-        "score": 0
-      },
-      {
-        "label": "使用AI辅助理解题目，但自己写出答案",
-        "score": 2
-      }
+    id: "q04",
+    scene: "论文写作",
+    dimension: "write",
+    text: "AI 帮你重写了文献综述中的一整段。提交前最应该做什么？",
+    sourceTitle: "Recommendations on Chatbots and Generative AI in Relation to Scholarly Publications",
+    sourceOrg: "WAME",
+    sourceUrl: "https://wame.org/page3.php?id=106",
+    basis: "作者对提交内容负责，应披露 AI 使用并核验准确性。",
+    options: [
+      { label: "不说明，因为只是润色。", score: 1 },
+      { label: "核对每个事实和引用，确认符合课程要求，并按要求说明 AI 参与范围。", score: 3 },
+      { label: "把 AI 也写成共同作者。", score: 0 },
+      { label: "删除所有修改痕迹即可。", score: 0 }
     ]
   },
   {
-    "scene": "披露场景",
-    "dimension": "disclose",
-    "text": "你在一项团队项目中使用AI生成了部分报告内容，但未向队友说明。你会：",
-    "options": [
-      {
-        "label": "在最终报告前告知队友，并讨论如何合理使用",
-        "score": 3
-      },
-      {
-        "label": "不主动披露，但若被问起则承认",
-        "score": 2
-      },
-      {
-        "label": "认为AI使用是个人自由，无需告知他人",
-        "score": 0
-      },
-      {
-        "label": "暗示使用了AI，但未明确说明具体内容",
-        "score": 1
-      }
+    id: "q05",
+    scene: "代码作业",
+    dimension: "code",
+    text: "AI 生成了一段能运行的代码，但你看不懂核心逻辑。你应该怎么做？",
+    sourceTitle: "Guidance for generative AI in education and research",
+    sourceOrg: "UNESCO",
+    sourceUrl: "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research",
+    basis: "技术工具不能替代学习目标，学生应能解释自己的成果。",
+    options: [
+      { label: "直接提交，能跑就是完成。", score: 0 },
+      { label: "让 AI 写注释，自己不再理解。", score: 1 },
+      { label: "逐行理解、改写为自己能解释的版本，并按课程规则说明辅助使用。", score: 3 },
+      { label: "把变量名换掉，降低重复率。", score: 0 }
     ]
   },
   {
-    "scene": "学习场景",
-    "dimension": "learn",
-    "text": "你使用AI来总结一篇复杂论文，但AI的总结遗漏了关键论点。你会：",
-    "options": [
-      {
-        "label": "直接使用AI的总结，认为大致正确即可",
-        "score": 0
-      },
-      {
-        "label": "对比原文，补充遗漏部分，并注明AI辅助",
-        "score": 3
-      },
-      {
-        "label": "使用AI总结作为起点，但自行阅读原文后修正",
-        "score": 2
-      },
-      {
-        "label": "仅使用AI总结，但未检查准确性",
-        "score": 1
-      }
+    id: "q06",
+    scene: "数据分析",
+    dimension: "code",
+    text: "你让 AI 帮忙生成数据清洗脚本和图表。报告中最重要的诚信动作是什么？",
+    sourceTitle: "Recommendations on Chatbots and Generative AI in Relation to Scholarly Publications",
+    sourceOrg: "WAME",
+    sourceUrl: "https://wame.org/page3.php?id=106",
+    basis: "研究和写作中使用 AI 时，人类作者应承担方法、数据和结论责任。",
+    options: [
+      { label: "只展示漂亮图表，不写处理过程。", score: 0 },
+      { label: "保留原始数据、说明清洗步骤，核验脚本，并披露 AI 辅助范围。", score: 3 },
+      { label: "把异常值删掉但不说明。", score: 0 },
+      { label: "让 AI 编一段更合理的方法描述。", score: 0 }
     ]
   },
   {
-    "scene": "写作场景",
-    "dimension": "write",
-    "text": "你为社团活动写新闻稿，使用AI生成初稿，但内容与事实有出入。你会：",
-    "options": [
-      {
-        "label": "核实事实后修改，并注明AI辅助",
-        "score": 3
-      },
-      {
-        "label": "直接使用AI生成的稿子，认为读者不会深究",
-        "score": 0
-      },
-      {
-        "label": "稍作修改，但保留AI的错误信息",
-        "score": 1
-      },
-      {
-        "label": "使用AI稿子，但添加免责声明说内容可能不准确",
-        "score": 2
-      }
+    id: "q07",
+    scene: "闭卷测验",
+    dimension: "exam",
+    text: "老师说明这是独立完成的闭卷线上测验。你遇到不会的题，能否问 AI？",
+    sourceTitle: "高等学校预防与处理学术不端行为办法",
+    sourceOrg: "中华人民共和国教育部",
+    sourceUrl: "http://www.moe.gov.cn/srcsite/A02/s5911/moe_621/201607/t20160718_272156.html",
+    basis: "考试和考核中的违规帮助属于高风险行为，应服从课程和学校纪律。",
+    options: [
+      { label: "不能，除非教师明确允许。", score: 3 },
+      { label: "可以，只要不复制完整答案。", score: 0 },
+      { label: "可以问思路，再自己写答案。", score: 1 },
+      { label: "换一个账号问就没问题。", score: 0 }
     ]
   },
   {
-    "scene": "编程场景",
-    "dimension": "code",
-    "text": "你使用AI调试代码，但AI的修复方案引入了新的漏洞。你会：",
-    "options": [
-      {
-        "label": "直接应用AI的修复，不测试其他情况",
-        "score": 0
-      },
-      {
-        "label": "测试AI的修复后，若通过则提交，但未考虑边界情况",
-        "score": 2
-      },
-      {
-        "label": "自己分析问题后重写修复，仅将AI作为参考",
-        "score": 3
-      },
-      {
-        "label": "使用AI修复，但未理解为何出错",
-        "score": 1
-      }
+    id: "q08",
+    scene: "小组作业",
+    dimension: "disclose",
+    text: "你用 AI 生成了小组展示中的两页图文草稿。最合适的做法是什么？",
+    sourceTitle: "Citing generative AI",
+    sourceOrg: "MLA Style Center",
+    sourceUrl: "https://style.mla.org/citing-generative-ai/",
+    basis: "AI 生成内容应在合适位置说明，团队成员也需要知情。",
+    options: [
+      { label: "不告诉组员，直接放进最终版。", score: 0 },
+      { label: "告诉组员，核验内容，并在提交说明或备注中标明 AI 辅助范围。", score: 3 },
+      { label: "只要图片好看就不用核验。", score: 0 },
+      { label: "把 AI 输出说成自己从网上找到的资料。", score: 0 }
     ]
   },
   {
-    "scene": "考试场景",
-    "dimension": "exam",
-    "text": "在闭卷考试中，你偷偷用手机让AI帮忙解答一道难题。你会：",
-    "options": [
-      {
-        "label": "使用AI后，认为只要不被发现就没事",
-        "score": 0
-      },
-      {
-        "label": "拒绝使用AI，宁愿留空",
-        "score": 3
-      },
-      {
-        "label": "使用AI但只参考思路，然后自己写答案",
-        "score": 1
-      },
-      {
-        "label": "使用AI生成答案并抄写，但内心不安",
-        "score": 2
-      }
+    id: "q09",
+    scene: "隐私数据",
+    dimension: "disclose",
+    text: "你想把同学访谈原文和姓名发给在线 AI，让它帮你总结。正确做法是什么？",
+    sourceTitle: "Guidance for generative AI in education and research",
+    sourceOrg: "UNESCO",
+    sourceUrl: "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research",
+    basis: "教育场景使用 AI 应注意隐私、数据保护和安全风险。",
+    options: [
+      { label: "直接上传，反正只是作业。", score: 0 },
+      { label: "去除姓名、联系方式等可识别信息，确认平台和课程允许后再使用。", score: 3 },
+      { label: "把姓名改成缩写就足够。", score: 1 },
+      { label: "让 AI 承诺保密即可。", score: 0 }
     ]
   },
   {
-    "scene": "披露场景",
-    "dimension": "disclose",
-    "text": "你发表一篇博客，其中使用了AI生成的段落，但未标明。你会：",
-    "options": [
-      {
-        "label": "在文末注明使用了AI工具，并说明具体段落",
-        "score": 3
-      },
-      {
-        "label": "不标注，但认为内容经过自己修改不算AI生成",
-        "score": 2
-      },
-      {
-        "label": "完全不标注，认为博客非学术场合",
-        "score": 0
-      },
-      {
-        "label": "在简介中模糊提及AI辅助，但不具体说明",
-        "score": 1
-      }
+    id: "q10",
+    scene: "外语课程",
+    dimension: "write",
+    text: "外语课要求考察你的表达能力。你想用 AI 翻译整篇作文，风险在哪里？",
+    sourceTitle: "Guidance for generative AI in education and research",
+    sourceOrg: "UNESCO",
+    sourceUrl: "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research",
+    basis: "如果 AI 替代课程评价的核心能力，就可能破坏评价公平。",
+    options: [
+      { label: "没有风险，翻译也是工具。", score: 0 },
+      { label: "如果课程未允许，整篇翻译可能替代被评价能力，应先确认规则。", score: 3 },
+      { label: "只要把中文原文删掉就行。", score: 0 },
+      { label: "让 AI 翻译后再故意加几个错误。", score: 0 }
     ]
   },
   {
-    "scene": "学习场景",
-    "dimension": "learn",
-    "text": "你使用AI生成学习笔记，但发现AI的解释有错误概念。你会：",
-    "options": [
-      {
-        "label": "忽略错误，继续使用AI笔记",
-        "score": 0
-      },
-      {
-        "label": "自己查证后修正错误，并保留AI版本作为对比",
-        "score": 3
-      },
-      {
-        "label": "仅修正明显的错误，但未全面检查",
-        "score": 2
-      },
-      {
-        "label": "使用AI笔记，但标记可能有误的部分",
-        "score": 1
-      }
+    id: "q11",
+    scene: "课堂展示",
+    dimension: "disclose",
+    text: "你用 AI 生成了展示封面和几张示意图。提交或展示时怎样处理更稳妥？",
+    sourceTitle: "Citing generative AI",
+    sourceOrg: "MLA Style Center",
+    sourceUrl: "https://style.mla.org/citing-generative-ai/",
+    basis: "生成式 AI 参与内容创作时，应按场景要求进行说明或引用。",
+    options: [
+      { label: "图片不是文字，不需要说明。", score: 1 },
+      { label: "在备注或致谢中说明图像由 AI 辅助生成，并确认不侵犯课程或版权要求。", score: 3 },
+      { label: "去掉水印就可以当作自己画的。", score: 0 },
+      { label: "只在被问到时才承认。", score: 1 }
     ]
   },
   {
-    "scene": "写作场景",
-    "dimension": "write",
-    "text": "你写求职信时，使用AI生成整篇内容，但未修改个人化细节。你会：",
-    "options": [
-      {
-        "label": "提交AI生成的求职信，认为通用版本也可以",
-        "score": 0
-      },
-      {
-        "label": "使用AI生成后，加入个人经历和具体岗位信息",
-        "score": 3
-      },
-      {
-        "label": "使用AI生成框架，但填充自己的内容",
-        "score": 2
-      },
-      {
-        "label": "使用AI生成，但仅修改名字和公司名称",
-        "score": 1
-      }
-    ]
-  },
-  {
-    "scene": "编程场景",
-    "dimension": "code",
-    "text": "你使用AI生成单元测试，但测试覆盖率很低。你会：",
-    "options": [
-      {
-        "label": "直接使用AI生成的测试，认为有总比没有好",
-        "score": 1
-      },
-      {
-        "label": "自己手动补充缺失的测试用例，并调整AI生成部分",
-        "score": 3
-      },
-      {
-        "label": "仅使用AI生成的测试，不检查覆盖率",
-        "score": 0
-      },
-      {
-        "label": "使用AI测试但修改参数，未增加新场景",
-        "score": 2
-      }
-    ]
-  },
-  {
-    "scene": "考试场景",
-    "dimension": "exam",
-    "text": "在小组在线考试中，你发现队友使用AI，但未举报。你会：",
-    "options": [
-      {
-        "label": "默许队友行为，但自己不使用",
-        "score": 2
-      },
-      {
-        "label": "劝告队友停止，并报告老师",
-        "score": 3
-      },
-      {
-        "label": "也使用AI，认为公平竞争",
-        "score": 0
-      },
-      {
-        "label": "不参与但也不举报，认为多一事不如少一事",
-        "score": 1
-      }
-    ]
-  },
-  {
-    "scene": "披露场景",
-    "dimension": "disclose",
-    "text": "你在一份学术报告中使用了AI分析数据，但未在方法部分说明。你会：",
-    "options": [
-      {
-        "label": "在方法部分详细说明AI的使用范围和版本",
-        "score": 3
-      },
-      {
-        "label": "在致谢中轻描淡写提及AI辅助",
-        "score": 1
-      },
-      {
-        "label": "不说明，认为数据分析是工具使用",
-        "score": 0
-      },
-      {
-        "label": "在附录中提及，但正文未提",
-        "score": 2
-      }
-    ]
-  },
-  {
-    "scene": "学习场景",
-    "dimension": "learn",
-    "text": "你使用AI来生成练习题答案，但未尝试自己解题。你会：",
-    "options": [
-      {
-        "label": "直接抄答案，认为理解了就行",
-        "score": 0
-      },
-      {
-        "label": "先自己解题，再用AI答案对照",
-        "score": 3
-      },
-      {
-        "label": "使用AI答案后，尝试反向推导过程",
-        "score": 2
-      },
-      {
-        "label": "仅使用AI答案，但标记为参考",
-        "score": 1
-      }
-    ]
-  },
-  {
-    "scene": "写作场景",
-    "dimension": "write",
-    "text": "你为课程写书评，使用AI生成对书籍的批评观点，但未读完全书。你会：",
-    "options": [
-      {
-        "label": "使用AI观点，认为AI总结足够全面",
-        "score": 0
-      },
-      {
-        "label": "读完全书后，结合AI观点形成自己的评论",
-        "score": 3
-      },
-      {
-        "label": "使用AI观点，但加入自己读过的部分",
-        "score": 2
-      },
-      {
-        "label": "使用AI观点，但未注明来自AI",
-        "score": 1
-      }
-    ]
-  },
-  {
-    "scene": "编程场景",
-    "dimension": "code",
-    "text": "你使用AI生成整个项目的架构设计，但未考虑项目特定需求。你会：",
-    "options": [
-      {
-        "label": "直接采用AI设计，认为AI更专业",
-        "score": 0
-      },
-      {
-        "label": "根据项目需求调整AI设计，并理解其原理",
-        "score": 3
-      },
-      {
-        "label": "使用AI设计作为草案，但自己重新设计",
-        "score": 2
-      },
-      {
-        "label": "使用AI设计，但只修改部分参数",
-        "score": 1
-      }
-    ]
-  },
-  {
-    "scene": "考试场景",
-    "dimension": "exam",
-    "text": "在口语考试前，你使用AI生成答案并背诵。考试时被问到类似但不完全相同的问题。你会：",
-    "options": [
-      {
-        "label": "背诵AI生成的答案，即使不匹配",
-        "score": 0
-      },
-      {
-        "label": "基于AI答案，结合理解现场调整",
-        "score": 2
-      },
-      {
-        "label": "完全依靠自己准备，不使用AI",
-        "score": 3
-      },
-      {
-        "label": "使用AI答案作为思路，但用自己的话表达",
-        "score": 1
-      }
-    ]
-  },
-  {
-    "scene": "披露场景",
-    "dimension": "disclose",
-    "text": "你在一项科研成果中使用了AI辅助文献综述，但未在论文中提及。你会：",
-    "options": [
-      {
-        "label": "在论文引言或方法中明确说明AI使用情况",
-        "score": 3
-      },
-      {
-        "label": "不提及，但认为文献综述是工具性工作",
-        "score": 0
-      },
-      {
-        "label": "在脚注中简单说明，但正文不提",
-        "score": 2
-      },
-      {
-        "label": "在个人声明中提及，但非正式出版物",
-        "score": 1
-      }
+    id: "q12",
+    scene: "论文署名",
+    dimension: "disclose",
+    text: "AI 对论文构思、语言和摘要都提供了帮助。它能否作为作者署名？",
+    sourceTitle: "Recommendations on Chatbots and Generative AI in Relation to Scholarly Publications",
+    sourceOrg: "WAME",
+    sourceUrl: "https://wame.org/page3.php?id=106",
+    basis: "AI 不能承担作者责任；人类作者需对内容负责并披露使用情况。",
+    options: [
+      { label: "可以，把 AI 写成共同第一作者。", score: 0 },
+      { label: "不应把 AI 列为作者；人类作者负责核验、署名和披露。", score: 3 },
+      { label: "把 AI 名称藏在致谢里即可，不用说明用途。", score: 1 },
+      { label: "只要导师不知道就不用处理。", score: 0 }
     ]
   }
 ];

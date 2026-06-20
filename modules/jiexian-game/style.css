@@ -1363,13 +1363,24 @@ body::before {
   gap: 10px;
 }
 
-.map-hud-tl { left: 22px; }
+.map-hud-tl {
+  left: 22px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(8, 25, 38, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 12px 34px rgba(4, 12, 24, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
 .map-hud-tr { right: 22px; }
 
 .hud-logo {
   font-size: 19px;
   font-weight: 700;
   letter-spacing: 2px;
+  color: #f8fbff;
+  text-shadow: 0 2px 12px rgba(4, 12, 24, 0.55);
   display: flex;
   align-items: center;
   gap: 7px;
@@ -2196,7 +2207,7 @@ body::before {
 #screen-title { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; }
 .hero-bg {
   position: absolute; inset: 0; z-index: 0;
-  background: url("assets/hero.png") center/cover no-repeat, #0a0a14;
+  background: url("assets/hero_day_campus.png") center/cover no-repeat, #bfe8f2;
   transform: translate(var(--mx, 0px), var(--my, 0px)) scale(1.12);
   transform-origin: center;
   transition: transform 0.12s ease-out;
@@ -2204,8 +2215,8 @@ body::before {
 .hero-veil {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 36%, transparent 38%, rgba(7,7,15,0.5)),
-    linear-gradient(180deg, rgba(7,7,15,0.5) 0%, transparent 28%, transparent 52%, rgba(7,7,15,0.9) 100%);
+    linear-gradient(90deg, rgba(4, 12, 24, 0.78) 0%, rgba(4, 12, 24, 0.42) 48%, rgba(4, 12, 24, 0.64) 100%),
+    linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(4,12,24,0.08) 42%, rgba(4,12,24,0.74) 100%);
 }
 #screen-title .title-box { position: relative; z-index: 3; }
 #screen-title .fx-particles { z-index: 2; }
@@ -2588,3 +2599,259 @@ body::before {
     max-width: 320px;
   }
 }
+
+/* ===== 2026 redesign: daytime campus and in-scene quiz ===== */
+.map-viewport {
+  background:
+    radial-gradient(circle at 72% 18%, rgba(255, 214, 127, .28), transparent 26%),
+    linear-gradient(180deg, #c8f4ff 0%, #78b8cf 46%, #173549 100%) !important;
+}
+
+.map-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 30%),
+    radial-gradient(ellipse at 50% 112%, rgba(3, 10, 18, .46), transparent 48%);
+  z-index: 1;
+}
+
+.map-stage {
+  filter: saturate(1.12) brightness(1.18);
+}
+
+.map-illus {
+  border-radius: 8px !important;
+  box-shadow: 0 24px 80px rgba(0,0,0,.32);
+  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(1.02);
+}
+
+#map-markers,
+.map-particles,
+.map-hud,
+.map-stats-wrap,
+.map-hint,
+.player-token {
+  z-index: 4;
+}
+
+.mk-label,
+.hs-name {
+  color: #f5fbff;
+  background: rgba(8, 25, 38, .72);
+  border-color: rgba(255, 255, 255, .28);
+  box-shadow: 0 10px 28px rgba(0,0,0,.22);
+}
+
+.scene-container {
+  background: #caeff7 !important;
+}
+
+.scene-bg {
+  filter: brightness(1.22) saturate(1.12) contrast(.98) !important;
+}
+
+.scene-bg::after {
+  background:
+    linear-gradient(180deg, rgba(255, 250, 222, .20), transparent 38%),
+    radial-gradient(ellipse at 50% 118%, rgba(16, 39, 43, .38), transparent 62%) !important;
+}
+
+.scene-night .scene-bg {
+  filter: brightness(1.04) saturate(1.02) !important;
+}
+
+.scene-chip,
+.scene-toast,
+.scene-quiz-panel {
+  color: #f4fbff;
+  background: linear-gradient(135deg, rgba(9, 31, 46, .78), rgba(5, 15, 28, .70));
+  border: 1px solid rgba(209, 246, 255, .24);
+  box-shadow: 0 24px 70px rgba(0,0,0,.34);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.scene-quiz-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 5vh;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: min(760px, calc(100vw - 34px));
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.scene-quiz-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.scene-quiz-head h2 {
+  margin: 3px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.4vw, 27px);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.scene-quiz-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.22);
+  color: #f4fbff;
+  background: rgba(255,255,255,.08);
+  cursor: pointer;
+}
+
+#scene-quiz-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.scene-option {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  color: #eefbff;
+  border: 1px solid rgba(209,246,255,.22);
+  border-radius: 10px;
+  background: rgba(255,255,255,.06);
+  padding: 10px 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.scene-option:hover {
+  border-color: rgba(102,232,255,.6);
+  background: rgba(102,232,255,.10);
+}
+
+.scene-option.picked {
+  border-color: rgba(255,212,125,.75);
+  background: rgba(255,212,125,.12);
+}
+
+.scene-option.dimmed {
+  opacity: .52;
+}
+
+.scene-option .opt-letter {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(102,232,255,.14);
+  color: #66e8ff;
+  font-weight: 900;
+}
+
+.portal-title {
+  max-width: 760px;
+}
+
+.portal-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.portal-tile {
+  text-decoration: none;
+}
+
+@media (max-width: 680px) {
+  .scene-quiz-panel {
+    bottom: 3vh;
+    padding: 14px;
+  }
+  .portal-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== 2026 interaction polish: clear exits, brighter title, debug coords ===== */
+.hero-bg {
+  filter: saturate(1.06) brightness(1.05);
+  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(1.08);
+}
+
+.game-exit {
+  position: absolute;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 10px;
+  color: #f6fbff;
+  background: rgba(8, 25, 38, .58);
+  box-shadow: 0 12px 36px rgba(0,0,0,.28);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.game-exit:hover,
+.game-exit:focus-visible {
+  border-color: rgba(102,232,255,.62);
+  background: rgba(13, 45, 64, .72);
+}
+
+.game-exit-title {
+  top: 20px;
+  right: 22px;
+}
+
+.game-exit-map {
+  position: static;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.debug-coords {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 9999;
+  min-width: 220px;
+  padding: 8px 10px;
+  border: 1px solid rgba(102,232,255,.34);
+  border-radius: 8px;
+  color: #dffbff;
+  background: rgba(3, 10, 18, .76);
+  font: 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hs-fig-real {
+  width: clamp(82px, calc(15vh * var(--npc-scale, 1)), 152px);
+}
+
+@media (max-width: 680px) {
+  .game-exit-title {
+    top: 14px;
+    right: 14px;
+  }
+  .game-exit-map {
+    width: auto;
+  }
+}
+

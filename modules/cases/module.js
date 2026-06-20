@@ -4,12 +4,13 @@ const grid = document.getElementById("case-grid");
 
 grid.innerHTML = cases.length ? cases.map(item => `
   <article class="module-card">
-    ${kit.tags([item.tag, item.source])}
+    ${item.image ? '<img class="case-visual" src="' + kit.escapeHTML(item.image) + '" alt="' + kit.escapeHTML(item.title) + '">' : ""}
+    ${kit.tags([item.tag, item.date])}
     <h2>${kit.escapeHTML(item.title)}</h2>
     <p>${kit.escapeHTML(item.situation)}</p>
     <p><strong>风险：</strong>${kit.escapeHTML(item.risk)}</p>
     <p><strong>边界：</strong>${kit.escapeHTML(item.boundary)}</p>
     ${(item.discussion || []).length ? '<ul>' + item.discussion.map(q => '<li>' + kit.escapeHTML(q) + '</li>').join("") + '</ul>' : ''}
+    ${kit.sourceList(item.sources)}
   </article>
-`).join("") : kit.empty("等待其他 AI 或人工协作者交付案例草稿。确认后填入 published/cases.js。");
-
+`).join("") : kit.empty("案例数据尚未发布。");

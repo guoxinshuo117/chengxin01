@@ -1,11 +1,11 @@
 const kit = window.ModuleKit;
-const allQuestions = window.JIEXIAN_QUESTIONS || [];
+const allQuestions = (window.JIEXIAN_QUESTIONS || []).slice(0, 12);
 const dimensions = {
-  learn: "学习辅助",
+  learn: "学习核验",
   write: "写作边界",
-  code: "代码实践",
-  exam: "考试场景",
-  disclose: "透明署名"
+  code: "代码与数据",
+  exam: "考试纪律",
+  disclose: "披露与隐私"
 };
 
 let quiz = [];
@@ -20,16 +20,7 @@ const startStatus = document.getElementById("quiz-start-status");
 const submitStatus = document.getElementById("quiz-submit-status");
 
 function pickQuestions() {
-  const byDim = {};
-  allQuestions.forEach(q => {
-    if (!byDim[q.dimension]) byDim[q.dimension] = [];
-    byDim[q.dimension].push(q);
-  });
-  const picked = [];
-  Object.keys(dimensions).forEach(dim => {
-    picked.push(...(byDim[dim] || []).slice(0, 2));
-  });
-  return picked.length ? picked : allQuestions.slice(0, 10);
+  return allQuestions.slice(0, 12);
 }
 
 function show(el) { el.classList.remove("hidden"); }
@@ -40,6 +31,11 @@ function renderQuestion() {
   document.getElementById("quiz-step").textContent = `第 ${idx + 1} / ${quiz.length} 题`;
   document.getElementById("quiz-dimension").textContent = dimensions[q.dimension] || q.dimension || "";
   document.getElementById("quiz-question").textContent = q.text;
+  document.getElementById("quiz-source").innerHTML =
+    '<b>来源：</b>' + kit.escapeHTML(q.sourceOrg || "") + " · " +
+    '<a href="' + kit.escapeHTML(q.sourceUrl || "#") + '" target="_blank" rel="noopener noreferrer">' + kit.escapeHTML(q.sourceTitle || "查看来源") + '</a>' +
+    '<br><span>' + kit.escapeHTML(q.basis || "") + '</span>';
+
   const box = document.getElementById("quiz-options");
   box.innerHTML = "";
   (q.options || []).forEach((opt, optionIdx) => {
@@ -49,11 +45,13 @@ function renderQuestion() {
     btn.innerHTML = `<span>${String.fromCharCode(65 + optionIdx)}</span>${kit.escapeHTML(opt.label)}`;
     btn.addEventListener("click", () => {
       answers.push({
+        id: q.id,
         scene: q.scene,
         dimension: q.dimension,
         question: q.text,
         label: opt.label,
-        score: Number(opt.score) || 0
+        score: Number(opt.score) || 0,
+        source: q.sourceOrg
       });
       idx += 1;
       if (idx >= quiz.length) finishQuiz();
@@ -76,16 +74,16 @@ function finishQuiz() {
     const t = totals[dim];
     scores[dim] = t.count ? Math.round((t.score / (t.count * 3)) * 100) : 0;
   });
-  const overall = Math.round(Object.values(scores).reduce((a, b) => a + b, 0) / Math.max(1, Object.keys(scores).length));
-  const persona = overall >= 85 ? "清醒使用者" : overall >= 70 ? "边界稳健者" : overall >= 55 ? "灰区探索者" : "高风险使用者";
+  const overall = Math.round(answers.reduce((sum, a) => sum + a.score, 0) / Math.max(1, answers.length * 3) * 100);
+  const persona = overall >= 88 ? "清醒使用者" : overall >= 72 ? "边界稳健者" : overall >= 55 ? "灰区警觉者" : "高风险使用者";
   latestResult = { overall, persona, scores, answers };
 
   hide(card);
   show(result);
   document.getElementById("result-title").textContent = `${persona} · ${overall} 分`;
-  document.getElementById("result-desc").textContent = overall >= 70
-    ? "你已经具备较清晰的 AI 使用边界感。继续保持核验、说明和独立判断。"
-    : "你在一些场景中可能会低估 AI 使用风险。建议重点关注低分维度，并查阅课程要求。";
+  document.getElementById("result-desc").textContent = overall >= 72
+    ? "你的 AI 使用边界感较清晰。继续保持核验、说明和独立判断。"
+    : "你在部分场景中可能低估了 AI 使用风险。建议重点回看低分维度，并核对课程规则。";
   document.getElementById("score-grid").innerHTML = Object.keys(scores).map(dim => `
     <div class="score-item">
       <span>${kit.escapeHTML(dimensions[dim] || dim)}</span>
@@ -99,8 +97,8 @@ document.getElementById("quiz-start").addEventListener("click", () => {
     startStatus.textContent = "请先勾选匿名收集说明。";
     return;
   }
-  if (!allQuestions.length) {
-    startStatus.textContent = "题库尚未接入。";
+  if (allQuestions.length !== 12) {
+    startStatus.textContent = "题库需要保持 12 道，请检查 content/published/questions.js。";
     return;
   }
   quiz = pickQuestions();
@@ -129,7 +127,7 @@ document.getElementById("quiz-submit").addEventListener("click", async () => {
     scores: latestResult.scores,
     overall: latestResult.overall,
     persona: latestResult.persona,
-    answers: latestResult.answers.map(a => ({ dimension: a.dimension, scene: a.scene, score: a.score })),
+    answers: latestResult.answers.map(a => ({ id: a.id, dimension: a.dimension, scene: a.scene, score: a.score })),
     consent: document.getElementById("quiz-consent").checked,
     website: document.getElementById("quiz-website").value
   };

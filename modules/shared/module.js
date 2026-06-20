@@ -17,6 +17,21 @@ window.ModuleKit = {
     return '<div class="tag-row">' + (items || []).filter(Boolean).map(item =>
       '<span class="tag">' + this.escapeHTML(item) + '</span>'
     ).join("") + '</div>';
+  },
+
+  link(url, label, className) {
+    if (!url) return "";
+    return '<a class="' + this.escapeHTML(className || "module-btn") + '" href="' + this.escapeHTML(url) + '" target="_blank" rel="noopener noreferrer">' + this.escapeHTML(label || "查看来源") + '</a>';
+  },
+
+  sourceList(sources) {
+    const list = Array.isArray(sources) ? sources : [];
+    if (!list.length) return "";
+    return '<div class="source-list">' + list.map(src =>
+      '<a href="' + this.escapeHTML(src.url) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span>' + this.escapeHTML(src.org || "来源") + '</span>' +
+      '<b>' + this.escapeHTML(src.title || src.url) + '</b>' +
+      '</a>'
+    ).join("") + '</div>';
   }
 };
-

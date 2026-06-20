@@ -1,113 +1,52 @@
-// Auto-filled from reviewed local AI draft. Do not put API keys here.
 window.JIEXIAN_CASES = [
   {
-    "tag": "AI辅助写作",
-    "title": "外语专业的AI翻译润色",
-    "situation": "大三学生小李在撰写英语论文时，使用AI工具将中文初稿翻译成英文，再对AI输出的句子进行语法调整和部分替换，最终提交的论文被教师发现语言风格与本人水平不符。",
-    "risk": "AI生成内容可能被判定为代写，若未明确标注使用情况，可能违反学术诚信中关于原创性的要求。",
-    "boundary": "使用AI进行语言辅助（如翻译、语法检查）通常被允许，但直接使用AI生成核心论点或大量文本则可能越界。",
-    "discussion": [
-      "使用AI翻译后修改的程度如何界定是‘辅助’而非‘代写’？",
-      "外语专业的学生是否应完全禁止使用AI进行翻译练习，还是仅需标注来源？"
+    tag: "科学记录",
+    date: "2023",
+    title: "Stanford 校长研究论文审查与科学记录更正",
+    image: "../../assets/generated/case-stanford-record.svg",
+    situation: "Stanford 董事会特别委员会和科学审查小组审查了多篇涉及 Marc Tessier-Lavigne 的论文，事件推动论文更正、撤稿讨论和高校科研治理反思。",
+    risk: "即使不是学生作业，科研记录的图片、数据与署名责任也会影响机构信任和个人职业声誉。",
+    boundary: "科研与课程成果都必须可追溯、可核验；发现问题时应及时更正，而不是依赖声望或资历遮蔽瑕疵。",
+    discussion: [
+      "如果 AI 帮你处理图片或数据，原始记录如何保存？",
+      "发现提交内容有误时，主动更正和沉默等待会造成什么不同后果？"
+    ],
+    sources: [
+      { org: "Stanford Board of Trustees", title: "Special Committee materials", url: "https://boardoftrustees.stanford.edu/special-committee/" },
+      { org: "Scientific Panel", title: "Final Report PDF", url: "https://boardoftrustees.stanford.edu/wp-content/uploads/sites/5/2023/07/Scientific-Panel-Final-Report.pdf" }
     ]
   },
   {
-    "tag": "代码生成",
-    "title": "编程作业中的AI补全",
-    "situation": "计算机系大二学生小王在完成数据结构作业时，使用AI代码补全工具生成排序算法的核心代码，仅修改了变量名和注释，未理解算法原理。",
-    "risk": "若未理解代码逻辑，可能无法通过答辩或课堂提问，且AI生成代码可能包含未被发现的错误或抄袭痕迹。",
-    "boundary": "使用AI辅助调试或生成模板代码通常被接受，但直接复制完整功能代码且不注明则可能违反课程规范。",
-    "discussion": [
-      "编程作业中，使用AI生成代码后是否需要重写一遍以证明自己理解？",
-      "如果AI生成的代码与已有开源代码雷同，责任在谁？"
+    tag: "数据完整性",
+    date: "2024",
+    title: "Ranga Dias 室温超导论文撤稿与调查",
+    image: "../../assets/generated/case-dias-superconductor.svg",
+    situation: "Nature 报道了 Ranga Dias 相关超导研究的撤稿和调查进展，高影响论文因数据处理、可重复性和研究诚信问题受到广泛关注。",
+    risk: "越重大的结论越需要透明数据和可重复方法；炫目的结果不能替代证据链。",
+    boundary: "AI 可以辅助计算和绘图，但不能替代原始数据、方法记录和独立复核。无法复现的结果不能硬包装成突破。",
+    discussion: [
+      "当结果很诱人但证据不足时，学生报告应如何表述不确定性？",
+      "AI 生成图表时，哪些步骤需要人工复查？"
+    ],
+    sources: [
+      { org: "Nature", title: "Physicist found guilty of research misconduct", url: "https://www.nature.com/articles/d41586-024-00976-y" },
+      { org: "Nature", title: "Investigation report PDF", url: "https://www.nature.com/magazine-assets/d41586-024-00976-y/26947600" }
     ]
   },
   {
-    "tag": "数据分析",
-    "title": "社科实验中的AI分析",
-    "situation": "社会学专业学生小赵在课程项目中，将原始问卷数据输入AI工具自动生成统计分析和结论，未手动验证模型假设和异常值。",
-    "risk": "AI可能忽略数据中的局限性或错误假设，导致结论不可靠，且学生未掌握基本的数据处理技能。",
-    "boundary": "使用AI进行初步数据探索或生成图表通常合规，但直接依赖AI的统计解释而不加批判则可能影响学术严谨性。",
-    "discussion": [
-      "在非核心课程中，使用AI完成数据分析是否削弱了学习目标？",
-      "如何区分‘利用工具提高效率’和‘逃避学习必要技能’？"
-    ]
-  },
-  {
-    "tag": "文献综述",
-    "title": "AI生成的参考文献",
-    "situation": "大四学生小陈在写毕业论文文献综述时，使用AI工具生成相关论文摘要和引用，未核对原文，结果发现AI编造了部分不存在的文献。",
-    "risk": "引用虚假文献可能导致论文被退回或学术不端记录，损害学术声誉。",
-    "boundary": "AI可用于检索建议，但直接使用生成的摘要和引用而不验证真实性是明确的越界行为。",
-    "discussion": [
-      "如果AI编造的文献恰好是真实存在的，但内容有偏差，责任如何划分？",
-      "学生是否有义务在论文中声明使用了AI辅助文献检索？"
-    ]
-  },
-  {
-    "tag": "考试辅助",
-    "title": "线上开卷考试中的AI查询",
-    "situation": "大二学生小张在线上开卷考试中，使用AI工具搜索课程相关概念，并将AI生成的完整答案直接复制到答题框中，未进行任何改写。",
-    "risk": "若考试规则未明确禁止使用AI，但直接复制可能被视为作弊，且答案可能缺乏个人理解。",
-    "boundary": "开卷考试允许查阅资料，但AI生成答案是否等同于‘查阅’存在争议，尤其当考试要求独立完成时。",
-    "discussion": [
-      "线上开卷考试中，使用AI与使用搜索引擎有何本质区别？",
-      "教师是否应在考试前明确告知AI使用的允许范围？"
-    ]
-  },
-  {
-    "tag": "小组作业",
-    "title": "分工中的AI依赖",
-    "situation": "小组作业中，一名组员小刘负责数据分析部分，他完全依赖AI完成图表和解读，其他组员不知情，最终作业整体得分低，因为分析部分缺乏逻辑。",
-    "risk": "小组作业的诚信问题可能影响全组评分，且依赖AI导致个人能力未被锻炼，组内信任受损。",
-    "boundary": "小组内使用AI辅助分工不同，但若一人完全依赖AI且未告知，可能违反集体诚信原则。",
-    "discussion": [
-      "小组作业中，成员是否有权要求其他成员披露AI使用情况？",
-      "如果AI辅助提升效率但降低学习效果，团队应如何平衡？"
-    ]
-  },
-  {
-    "tag": "学习笔记",
-    "title": "AI生成的课堂总结",
-    "situation": "大一新生小杨使用AI工具将课堂录音转文字并自动生成摘要，作为自己复习笔记，未亲自整理和思考，考试时发现对细节理解有误。",
-    "risk": "AI生成的摘要可能遗漏重点或曲解内容，导致学习效果下降，且可能养成依赖习惯。",
-    "boundary": "使用AI辅助整理笔记通常被鼓励，但完全取代个人思考和归纳则可能影响学习深度。",
-    "discussion": [
-      "使用AI生成笔记是否违背了‘主动学习’的原则？",
-      "教师应如何设计任务，避免学生用AI替代思考？"
-    ]
-  },
-  {
-    "tag": "实验报告",
-    "title": "AI辅助的假设生成",
-    "situation": "大三学生小周在物理实验报告中，使用AI生成实验假设和理论解释，但实验数据与假设不符，他未调整而是直接采用AI的结论。",
-    "risk": "忽略数据与假设的矛盾，可能得出错误结论，且AI生成的内容可能不适用于具体实验条件。",
-    "boundary": "AI可用于提供理论背景，但实验报告的核心应是基于真实数据的分析和反思。",
-    "discussion": [
-      "当AI生成的假设与实验结果冲突时，学生应优先相信哪个？",
-      "使用AI生成假设是否削弱了科学探究中的‘假设-验证’过程？"
-    ]
-  },
-  {
-    "tag": "创意作业",
-    "title": "AI生成的微小说",
-    "situation": "文学创作课学生小吴使用AI生成一篇关于校园生活的微小说，只修改了人物名字，提交后教师发现AI痕迹明显，认为缺乏原创性。",
-    "risk": "AI生成内容可能侵犯他人版权或缺乏个人情感表达，不符合创作课要求。",
-    "boundary": "使用AI作为灵感来源或生成初稿通常可接受，但直接提交AI成品则可能违反创作伦理。",
-    "discussion": [
-      "在创意写作中，使用AI生成内容是否等同于‘剽窃’？",
-      "如果学生将AI生成内容作为基础再大幅修改，如何认定原创性？"
-    ]
-  },
-  {
-    "tag": "学术演讲",
-    "title": "AI准备的演讲稿",
-    "situation": "研究生小郑在学术会议中，使用AI生成演讲稿全文，演讲时只是照读，未深入理解内容，被听众提问时无法回答。",
-    "risk": "AI生成的演讲稿可能包含不准确信息，且演讲者无法应对质疑，损害学术交流的严肃性。",
-    "boundary": "使用AI辅助整理思路或生成大纲通常合理，但完全依赖AI生成内容且不消化则可能违背学术诚信。",
-    "discussion": [
-      "学术演讲中，使用AI生成讲稿是否违背了‘学术交流’的本质？",
-      "如何区分‘AI辅助’和‘AI代讲’？"
+    tag: "经费与论文",
+    date: "2025",
+    title: "Dana-Farber 科研资助相关虚假申报和论文问题和解",
+    image: "../../assets/generated/case-dana-farber-grants.svg",
+    situation: "美国司法部公告称 Dana-Farber Cancer Institute 同意支付 150 万美元，以解决与科学研究资助申请相关的虚假陈述指控。",
+    risk: "论文图片、实验记录、资助申请和机构审核互相连接；局部失真可能演变为法律和经费风险。",
+    boundary: "无论是学生项目还是科研申请，材料中的数据、图片和成果归属都必须真实、完整、可解释。",
+    discussion: [
+      "如果 AI 帮你改写项目申请，哪些事实不能被美化或推测？",
+      "团队成果中谁负责最终核验？"
+    ],
+    sources: [
+      { org: "U.S. Department of Justice", title: "Dana-Farber agrees to pay $1.5M settlement", url: "https://www.justice.gov/opa/pr/dana-farber-cancer-institute-agrees-pay-15m-settle-fraud-allegations-related-scientific" }
     ]
   }
 ];

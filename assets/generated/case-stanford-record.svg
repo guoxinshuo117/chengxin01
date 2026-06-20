@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="科研记录审查案例配图">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#1e2f49"/><stop offset="1" stop-color="#07111c"/></linearGradient></defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <path d="M120 560 C250 420 380 455 520 360 C720 222 900 272 1080 145" fill="none" stroke="#8be9ff" stroke-width="12" opacity=".45"/>
+  <rect x="170" y="130" width="430" height="480" rx="24" fill="#edf8ff" opacity=".94"/>
+  <rect x="630" y="180" width="380" height="380" rx="24" fill="#14354b" stroke="#91f3ff" stroke-opacity=".42"/>
+  <g stroke="#1b4a66" stroke-width="12" stroke-linecap="round"><path d="M230 220H520"/><path d="M230 285H520"/><path d="M230 350H450"/><path d="M230 415H500"/></g>
+  <circle cx="792" cy="370" r="105" fill="none" stroke="#ffe0a3" stroke-width="20"/>
+  <path d="M860 448 L970 558" stroke="#ffe0a3" stroke-width="28" stroke-linecap="round"/>
+  <path d="M710 362 l55 55 105-128" fill="none" stroke="#56f0b5" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="170" y="665" fill="#bfefff" font-size="36" font-family="Arial, sans-serif">Scientific record review</text>
+</svg>

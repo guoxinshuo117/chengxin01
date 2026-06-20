@@ -3,33 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>界线 · AI 时代学术诚信教育平台</title>
+  <title>界线 · AI 时代学术诚信边界实验室</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="site-bg" aria-hidden="true"></div>
   <header class="shell-header">
     <a class="brand" href="#top" aria-label="返回首页"><span>界</span><i></i><span>线</span></a>
     <nav class="top-nav" aria-label="主导航">
-      <a href="#start">开始</a>
-      <a href="#learn">边界</a>
-      <a href="#modules">板块</a>
+      <a href="#start">自测</a>
+      <a href="modules/jiexian-game/index.html">游戏</a>
+      <a href="modules/cases/index.html">案例</a>
+      <a href="modules/policy/index.html">法律</a>
+      <a href="modules/pledge/index.html">寄语</a>
       <a href="#feedback">反馈</a>
-      <a href="#privacy">隐私</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
+      <div class="hero-media" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow">AI 时代学术诚信教育平台</p>
-        <h1>AI 可以帮我到哪一步？</h1>
-        <p class="hero-lead">《界线》面向学生开放：用自测、案例、政策边界和互动游戏，帮助你判断“合理辅助”和“学术不端”之间的那条线。</p>
+        <p class="eyebrow">Academic Integrity Lab</p>
+        <h1>界线：AI 时代学术诚信边界实验室</h1>
+        <p class="hero-lead">在科技感校园场景里，把“可以辅助”和“越过边界”拆成可判断、可查证、可讨论的行动准则。</p>
         <div class="hero-actions">
-          <a class="btn primary" href="modules/quiz/index.html">开始匿名自测</a>
-          <a class="btn secondary" href="modules/jiexian-game/index.html">进入互动游戏</a>
+          <a class="btn primary" href="modules/quiz/index.html">开始 12 题权威自测</a>
+          <a class="btn secondary" href="modules/jiexian-game/index.html">进入校园互动游戏</a>
         </div>
       </div>
-      <aside class="hero-panel">
+      <aside class="hero-panel glass-card">
         <p class="panel-kicker">开放版说明</p>
         <ul id="principle-list"></ul>
       </aside>
@@ -38,30 +41,25 @@
     <section id="start" class="section">
       <div class="section-head">
         <p class="eyebrow">Start Here</p>
-        <h2>三分钟开始</h2>
-        <p>不需要登录，不默认收集姓名学号。你可以先做自测，也可以直接进入游戏体验一个学期里的选择；当前 GitHub 公开版不集中收集数据。</p>
+        <h2>从一次判断开始</h2>
+        <p>项目面向学生端展示：先自测，再进入校园情境，最后用案例和法律边界校准自己的做法。</p>
       </div>
       <div id="path-grid" class="path-grid"></div>
     </section>
 
-    <section id="privacy" class="privacy-band">
+    <section class="signal-band">
       <div>
-        <p class="eyebrow">Privacy First</p>
-        <h2>默认匿名，最小化收集</h2>
-        <p>当前 GitHub Pages 公开版不接入集中数据后端。自测、留言和反馈只在你的浏览器本机生成或暂存；后续若接入 Google Apps Script / Sheets，会在页面重新说明字段、用途和保存位置。</p>
+        <p class="eyebrow">Source Backed</p>
+        <h2>权威来源，不做空泛口号</h2>
       </div>
-      <ul>
-        <li>不默认收姓名、学号、手机号</li>
-        <li>当前不上传学生提交数据</li>
-        <li>GitHub Pages 可能为安全目的记录访问 IP</li>
-      </ul>
+      <p>自测题来自 UNESCO、WAME、MLA 等公开规范；案例来自 Stanford、Nature、美国司法部等可查来源；法律边界使用国家法律法规、教育部规章和学校规则模板。</p>
     </section>
 
     <section id="learn" class="section split">
       <div class="section-head compact">
         <p class="eyebrow">Boundary Guide</p>
-        <h2>先记住这几条</h2>
-        <p>AI 工具本身不是问题，问题在于是否替代了你的学习成果、是否隐瞒了工具参与、是否没有核验事实。</p>
+        <h2>四条底层判断</h2>
+        <p>AI 工具不是原罪，真正的风险来自替代学习成果、虚构来源、隐瞒参与和违反课程规则。</p>
       </div>
       <div id="guide-list" class="guide-list"></div>
     </section>
@@ -70,7 +68,7 @@
       <div class="section-head">
         <p class="eyebrow">Explore</p>
         <h2>开放板块</h2>
-        <p>这些板块共同组成一次完整的诚信教育活动：认知、体验、查证、表达、反馈。</p>
+        <p>学生端只保留学习、体验、查证和表达相关入口；项目档案不再公开展示。</p>
       </div>
       <div id="module-grid" class="module-grid"></div>
     </section>
@@ -81,7 +79,7 @@
         <h2>匿名反馈与调研</h2>
         <p>告诉我们：哪些 AI 使用场景最让你拿不准？当前公开版会把反馈暂存在本机浏览器，不会上传到集中表格。</p>
       </div>
-      <form id="feedback-form" class="feedback-form">
+      <form id="feedback-form" class="feedback-form glass-card">
         <input class="hp-field" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true">
         <div class="form-grid">
           <label>年级段
@@ -118,7 +116,7 @@
 
   <footer class="site-footer">
     <span>《界线》AI 时代学术诚信教育平台</span>
-    <span>GitHub Pages 静态公开版 · 后续可接入匿名数据后端</span>
+    <span>学生公开版 · 项目档案已移出公开入口</span>
   </footer>
 
   <script src="data/site.config.js"></script>
