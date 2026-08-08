@@ -67,7 +67,11 @@ document.getElementById("pledge-add").addEventListener("click", async () => {
       requireConsent: true
     });
     status.textContent = res.ok
-      ? (res.queued ? "已加入本机寄语墙，当前公开版不会上传。" : "已匿名提交。")
+      ? (res.queued
+          ? (window.JiexianData.isCollecting()
+              ? "已加入本机寄语墙。网络未通，下次打开页面会自动补交。"
+              : window.JiexianData.notice("statusOk"))
+          : window.JiexianData.notice("statusOk"))
       : "提交失败，请稍后再试。";
   } else {
     status.textContent = "已加入本机寄语墙。";

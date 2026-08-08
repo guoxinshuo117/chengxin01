@@ -14,14 +14,15 @@
 - [ ] 不默认收姓名、学号、手机号。
 - [ ] 联系方式为自愿填写。
 - [ ] 提交前有匿名收集说明和 consent。
-- [ ] Google Sheet 非公开。
-- [ ] GitHub 仓库不含学生提交数据。
+- [ ] CloudBase 数据库集合权限为「仅管理端可读写」。
+- [ ] Git 仓库不含学生提交数据。
+- [ ] 页面上的隐私说明与 `collection.config.js` 的 `enabled` 实际状态一致。
 
 ## 部署
 
-- [ ] `data/collection.config.js` 已填正式 Apps Script URL。
+- [ ] `data/collection.config.js` 已填正式 CloudBase HTTP 访问服务地址。
 - [ ] `.gitignore` 已忽略草稿、审核包、截图和本地文件。
 - [ ] GitHub Pages 页面可访问。
 - [ ] 手机端、桌面端、微信浏览器可用。
-- [ ] Apps Script 写入 Sheets 成功。
+- [ ] 云函数写入数据库成功，且记录中没有 IP 字段。
 

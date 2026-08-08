@@ -77,7 +77,7 @@
       <div class="section-head">
         <p class="eyebrow">Anonymous Feedback</p>
         <h2>匿名反馈与调研</h2>
-        <p>告诉我们：哪些 AI 使用场景最让你拿不准？当前公开版会把反馈暂存在本机浏览器，不会上传到集中表格。</p>
+        <p data-notice="feedbackIntro"></p>
       </div>
       <form id="feedback-form" class="feedback-form glass-card">
         <input class="hp-field" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true">
@@ -104,7 +104,7 @@
         </label>
         <label class="check-row">
           <input name="consent" type="checkbox" required>
-          <span>我知道当前公开版不会集中上传反馈；若未来启用后端收集，将另行说明用途和保存位置。</span>
+          <span data-notice="feedbackConsent"></span>
         </label>
         <div class="form-actions">
           <button class="btn primary" type="submit">提交匿名反馈</button>

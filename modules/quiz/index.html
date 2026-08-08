@@ -24,7 +24,7 @@
     <section class="quiz-layout">
       <aside id="quiz-intro" class="quiz-panel">
         <h2>开始前</h2>
-        <p>自测结果只用于自我校准。当前公开版不会集中上传数据。</p>
+        <p data-notice="quizIntro"></p>
         <div class="form-grid">
           <label>年级段
             <select id="grade-band">
@@ -43,7 +43,7 @@
         <input class="hp-field" id="quiz-website" autocomplete="off" tabindex="-1" aria-hidden="true">
         <label class="check-row">
           <input id="quiz-consent" type="checkbox">
-          <span>我知道当前公开版不会集中上传自测结果。</span>
+          <span data-notice="quizConsent"></span>
         </label>
         <button id="quiz-start" class="module-btn" type="button">开始答题</button>
         <p id="quiz-start-status" class="status-line"></p>

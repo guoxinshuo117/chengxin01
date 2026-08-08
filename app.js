@@ -64,7 +64,11 @@ function statusText(result) {
     if (result.reason === "missing_consent") return "请先勾选匿名收集说明。";
     return "提交未成功，请稍后重试。";
   }
-  return result.queued ? "已保存在本机浏览器，当前公开版不会上传。" : "已提交，感谢你的反馈。";
+  if (!result.queued) return window.JiexianData.notice("statusOk") || "已匿名提交，谢谢你。";
+  // 开启收集后仍进队列 = 这次网络没通，下次打开页面会自动补交
+  return window.JiexianData.isCollecting()
+    ? "网络未通，已暂存在本机，下次打开页面会自动补交。"
+    : window.JiexianData.notice("statusOk");
 }
 
 function bindFeedback() {

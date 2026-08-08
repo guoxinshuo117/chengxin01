@@ -1,0 +1,9 @@
+{
+  "name": "jiexian-collect",
+  "version": "1.0.0",
+  "description": "《界线》匿名数据收集云函数",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.7.1"
+  }
+}

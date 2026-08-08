@@ -1,59 +1,66 @@
 # 《界线》AI 时代学术诚信教育总站
 
-《界线》是 2026 年「筑梦基金」立项作品，面向大学生的 AI 时代学术诚信教育站点。纯静态前端，部署在 GitHub Pages。
+《界线》是 2026 年「筑梦基金」立项作品，面向大学生的 AI 时代学术诚信教育站点。
+纯静态前端 + 一个云函数，部署在腾讯云 CloudBase。
 
 ## 定位
 
-总站面向学生开放，用于 AI 时代学术诚信宣传教育、匿名自测、互动游戏体验、案例政策学习、留言寄语和调研反馈。旧《界线》互动游戏已复制到 `modules/jiexian-game/`，作为重点体验板块接入。
-
-当前优先部署为 GitHub Pages 纯静态公开版：不接入集中数据后端，不上传学生反馈。自测结果、留言和反馈只在学生浏览器本机生成或暂存。后续效果确认后，再按需要接入 Google Apps Script / Sheets 或其他后端。
+面向学生开放，用于 AI 时代学术诚信宣传教育、匿名自测、互动游戏体验、案例政策学习、
+留言寄语和调研反馈。核心体验板块是 `modules/jiexian-game/` 的校园地图互动游戏。
 
 ## 目录
 
 - `index.html`：总站首页。
-- `data/site.config.js`：总站模块、流程、审核项配置。
-- `modules/jiexian-game/`：旧互动游戏模块。
-- `modules/cases/`：诚信案例模块壳。
-- `modules/policy/`：政策法律模块壳。
-- `modules/quiz/`：AI 使用自测模块壳。
-- `modules/pledge/`：留言寄语模块壳。
-- `content/drafts/`：AI 生成草稿落点。
+- `data/site.config.js`：总站模块、流程配置。
+- `data/collection.config.js`：数据收集开关 + 页面隐私文案（两者由同一处驱动）。
+- `modules/jiexian-game/`：校园地图互动游戏，核心体验板块。
+- `modules/quiz/`：12 题 AI 使用自测，带逐题解析。
+- `modules/cases/`：诚信案例。
+- `modules/policy/`：法律与校规边界。
+- `modules/pledge/`：留言寄语。
+- `modules/shared/`：跨模块的提交层、样式和工具。
+- `content/drafts/`：AI 生成草稿落点（不发布）。
 - `content/published/`：人工确认后的正式内容。
-- `ai-workflow/inbox/`：其他 AI 的输入交付口。
-- `ai-workflow/review-package/`：交给 Claude 的审核包。
-- `backend/apps-script/`：Google Apps Script + Sheets 后端模板。
-- `docs/`：框架文档。
+- `backend/cloudbase/`：CloudBase 云函数数据后端。
+- `docs/`：项目文档。
 
-## 安全
+## 安全与内容红线
 
-API key 只允许放在本机环境变量或私有 `.env`。不要写入前端、配置、文档、草稿或审核包。
+**API key** 只允许放在本机环境变量或私有 `.env`，不得写入前端、配置、文档或草稿。
+`content/drafts/`、`ai-workflow/` 默认被 `.gitignore` 忽略。
 
-当前公开版不上传学生提交数据。`content/drafts/`、`ai-workflow/inbox/`、`ai-workflow/review-package/` 默认被 `.gitignore` 忽略，避免未审核草稿和审核材料随 Pages 发布。
+**项目进度、成果状态等申报类内容一律手写，不经 AI 生成。**
+AI 会编出看似合理的假进度（曾经发生过：生成的项目档案里写着"基于 React""已通过校内初审"
+"白皮书已完成"，全部与事实不符），这与本项目的主题直接冲突。
+
+**页面上的隐私说明不要硬编码在 HTML 里。** 统一用 `data-notice="key"` 属性，
+文案来自 `data/collection.config.js` 的 `notices`，随 `enabled` 开关自动切换。
+这样不会出现「代码在传数据、页面还在说不会上传」的情况。
 
 ## 内容接入
 
-- 案例：编辑 `content/published/cases.js`。
-- 政策：编辑 `content/published/policies.js`。
-- 自测：编辑 `content/published/questions.js`。
-- 具体字段见 `docs/CONTENT_SCHEMA.md`。
+- 案例：编辑 `content/published/cases.js`
+- 政策：编辑 `content/published/policies.js`
+- 自测：编辑 `content/published/questions.js`
+- 游戏题库与剧情：`modules/jiexian-game/questions.js`、`story.js`
+- 具体字段见 `docs/CONTENT_SCHEMA.md`
 
-项目进度、成果状态等申报类内容一律手写，不经 AI 生成——AI 会编出看似合理的假进度，这与本项目主题直接冲突。
+出题标准见 `modules/jiexian-game/README.md`：情境必须具体、必须有「看似安全实则灰色」
+的选项、不能让人一眼看出标准答案。总站自测题同样遵守这套标准。
 
-## 数据后端（二阶段）
+## 数据收集
 
-当前 `data/collection.config.js` 保持 `enabled: false`，不向任何后端提交数据。
+默认关闭（`data/collection.config.js` 的 `enabled: false`），所有提交只存在学生本机。
 
-需要集中调研时再执行：
+开启方式见 `backend/cloudbase/README.md`。要点：
 
-1. 按 `backend/apps-script/README.md` 创建 Google Sheet 和 Apps Script Web App。
-2. 将 Web App `/exec` URL 填入 `data/collection.config.js` 的 `endpoint`。
-3. 将 `enabled` 改为 `true`。
-4. 本地和线上测试匿名反馈、自测结果、寄语提交是否写入 Sheets。
+1. 建数据库集合 `jiexian_responses`，**权限必须设为「仅管理端可读写」**
+2. 部署云函数 `jiexian-collect`，开启 HTTP 访问服务
+3. 把地址填进 `endpoint`，`enabled` 改成 `true`
+
+收什么、不收什么见 `docs/DATA_HANDLING.md`。简述：不收 IP、不收姓名学号、
+自测只上传题号和分值不上传选项原文。
 
 ## 部署
 
-部署到 GitHub Pages 前，按 `docs/DEPLOYMENT.md` 检查：
-
-- 没有 `.env`、API key、学生数据、未审核草稿。
-- 第一阶段保持 `data/collection.config.js` 的 `enabled: false`。
-- GitHub Pages 选择仓库根目录作为发布源。
+见 `docs/DEPLOYMENT.md`。上线前的完整检查清单见 `docs/STUDENT_OPEN_CHECKLIST.md`。

@@ -203,6 +203,10 @@ document.getElementById("quiz-submit").addEventListener("click", async () => {
     requireConsent: true
   });
   submitStatus.textContent = res.ok
-    ? (res.queued ? "结果已保存在本机浏览器，当前公开版不会上传。" : "匿名结果已提交。")
+    ? (res.queued
+        ? (window.JiexianData.isCollecting()
+            ? "网络未通，结果已暂存在本机，下次打开页面会自动补交。"
+            : window.JiexianData.notice("statusOk"))
+        : window.JiexianData.notice("statusOk"))
     : "提交失败，请稍后再试。";
 });
