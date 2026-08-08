@@ -1,27 +1,27 @@
 window.JIEXIAN_SITE = {
   principles: [
-    "默认匿名，不需要登录，不默认收集姓名或学号。",
-    "自测题标注公开来源，结果用于自我校准而不是给学生贴标签。",
-    "案例和法律边界均保留来源链接，避免把传闻当作规范。",
-    "学生端不开放项目档案；申报材料仅由项目所有者维护。"
+    "不需要登录，不收集姓名和学号，答完就走也可以。",
+    "自测结果只用于你自己校准，不是给你贴标签。",
+    "每条案例和法规都留了官方链接，你可以自己点开核对。",
+    "AI 不是原罪。这里想说清楚的是哪一步越了线，以及为什么。"
   ],
   paths: [
     {
       no: "01",
-      title: "做 12 题权威自测",
-      description: "从 UNESCO、WAME、MLA 等公开规范抽取情境题，生成 AI 使用边界画像。",
+      title: "先做 12 题自测",
+      description: "12 个你大概率遇到过的处境。答题时不给提示，答完逐题告诉你每个选项差在哪。",
       href: "modules/quiz/index.html"
     },
     {
       no: "02",
-      title: "进入白天校园场景",
-      description: "在 SJTU 气质的日景校园里，通过人物对话完成情境判断。",
+      title: "过一个学期看看",
+      description: "在校园地图上走完一学期：刷课脚本、组长的难题、当堂答辩、室友的请求。选择会在后面兑现。",
       href: "modules/jiexian-game/index.html"
     },
     {
       no: "03",
-      title: "核对法律与案例",
-      description: "查看真实法规、学校规则模板和近年高影响案例，形成可执行边界。",
+      title: "核对规则和案例",
+      description: "国家法规怎么规定的，真实事件是怎么发生的。每条都能点开原文。",
       href: "modules/policy/index.html"
     }
   ],
@@ -34,46 +34,46 @@ window.JIEXIAN_SITE = {
   modules: [
     {
       icon: "测",
-      title: "AI 自测",
-      description: "12 道带来源的情境题，覆盖学习、写作、代码、考试、披露与隐私。",
-      audience: "学生入口",
-      status: "权威来源",
+      title: "AI 使用自测",
+      description: "文献综述、思政反思、大英作文、实验数据、线上闭卷、毕设署名……答完逐题回看每个选项差在哪。",
+      audience: "约 8 分钟",
+      status: "12 道题",
       href: "modules/quiz/index.html",
       cta: "开始自测"
     },
     {
       icon: "游",
-      title: "互动游戏",
-      description: "移除重复嵌套网页入口，改为校园地图、人物立绘和场景内问题弹窗。",
-      audience: "沉浸体验",
-      status: "重点改版",
+      title: "选择你的学期",
+      description: "在校园地图上过完一个学期。捷径当场给你甜头，代价在后面的节点上兑现——包括一场你躲不掉的当堂答辩。",
+      audience: "约 20 分钟",
+      status: "6 周 · 5 结局",
       href: "modules/jiexian-game/index.html",
-      cta: "进入游戏"
+      cta: "进入校园"
     },
     {
       icon: "案",
-      title: "诚信案例",
-      description: "三件近年高影响学术诚信事件，配有视觉资源与公开来源链接。",
-      audience: "案例学习",
-      status: "已核源",
+      title: "真实案例",
+      description: "斯坦福校长的论文审查、室温超导撤稿、癌症研究所的资助和解。都是可以查证的公开事件，不是编的故事。",
+      audience: "可查证",
+      status: "3 件事",
       href: "modules/cases/index.html",
       cta: "查看案例"
     },
     {
       icon: "法",
-      title: "法律边界",
-      description: "用真实法律、教育部规章和学校规则模板替代泛化政策说明。",
-      audience: "规则查询",
-      status: "法规来源",
+      title: "规则与边界",
+      description: "学位法、学术不端处理办法、学生管理规定、学位论文作假处理办法、生成式 AI 暂行办法。每条都写清楚了对你意味着什么。",
+      audience: "可点开原文",
+      status: "5 部法规 + 校规",
       href: "modules/policy/index.html",
-      cta: "查边界"
+      cta: "查规则"
     },
     {
       icon: "言",
       title: "留言寄语",
-      description: "公开展示式玻璃寄语墙，适合活动现场和同学浏览。",
-      audience: "互动表达",
-      status: "本机保存",
+      description: "把一句你自己认的边界留在这里。也可以先看看别人写了什么。",
+      audience: "一句话",
+      status: "寄语墙",
       href: "modules/pledge/index.html",
       cta: "写寄语"
     }
