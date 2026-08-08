@@ -14,6 +14,33 @@
 
 ---
 
+## 零、先在本地验证（不需要腾讯云账号）
+
+改过云函数之后、上传之前，先跑这两个：
+
+```bash
+node backend/cloudbase/local-test/test.js
+```
+
+23 项断言，覆盖请求校验、consent、蜜罐、去重、字段裁剪、题干与选项原文不入库、
+无 IP 字段。退出码 0 表示全通过。
+
+```bash
+node backend/cloudbase/local-test/serve.js
+```
+
+把真实的云函数挂在 `http://127.0.0.1:8898/jiexian-collect`（内存假数据库）。
+再起一个静态服务跑前端，在浏览器控制台临时指过去，就能完整走一遍提交流程：
+
+```js
+JIEXIAN_COLLECTION.enabled  = true;
+JIEXIAN_COLLECTION.endpoint = 'http://127.0.0.1:8898/jiexian-collect';
+JiexianData.applyNotices();
+```
+
+访问 `http://127.0.0.1:8898/__dump` 看收到了什么。
+**注意用控制台临时改，不要改仓库里的 `collection.config.js`**，免得误提交。
+
 ## 一、创建环境
 
 1. 登录腾讯云 → 云开发 CloudBase → 新建环境
