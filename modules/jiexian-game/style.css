@@ -1695,6 +1695,111 @@ body::before {
   margin: 0 auto;
 }
 
+/* ===== 支线结算 · 逐题回看 ===== */
+/* 结算页原本只给一个百分比，加了回看之后内容超过一屏。
+   这一屏靠页面级滚动即可（.screen 的 height:100% 不会截断内容，
+   返回地图时页面收缩、滚动位置自动归零，实测无残留偏移）。 */
+#screen-settle .settle-box {
+  max-width: 640px;
+  padding-top: 7vh;
+}
+
+.settle-review-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 34px 0 18px;
+}
+
+.srh-line {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.srh-text {
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.settle-review {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.sr-item {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.sr-scene {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+
+.sr-question {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+.sr-pick {
+  padding: 12px 14px;
+  border-left: 2px solid var(--ink-faint);
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.sr-pick + .sr-pick { margin-top: 10px; }
+
+.sr-pick.good { border-left-color: var(--teal); }
+.sr-pick.mid  { border-left-color: var(--amber); }
+.sr-pick.weak { border-left-color: var(--rose); }
+
+.sr-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ink-faint);
+}
+
+.sr-head b { letter-spacing: 0; color: var(--ink); }
+.sr-pick.good .sr-head b { color: var(--teal); }
+.sr-pick.mid  .sr-head b { color: var(--amber); }
+.sr-pick.weak .sr-head b { color: var(--rose); }
+
+.sr-label {
+  margin: 6px 0 7px;
+  font-size: 14.5px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.sr-note {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+@media (max-width: 640px) {
+  #screen-settle .settle-box { padding-top: 4vh; }
+  .sr-item { padding: 14px; }
+}
+
 .quiz-quest-label {
   text-align: center;
   font-size: 12px;

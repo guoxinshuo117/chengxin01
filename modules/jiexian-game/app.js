@@ -636,6 +636,37 @@ function pick(i, btn) {
 }
 
 // ============ 支线结算 ============
+// 逐题回看：答题过程中不给任何提示，答完在结算页一次性把每个选项的取舍讲清楚。
+// 这里是「发现盲区」真正发生的地方——只给一个百分比，学生不知道自己错在哪。
+function renderSideReview() {
+  const box = document.getElementById("st-review");
+  if (!box) return;
+
+  box.innerHTML = selectedQuestions.map((q, qi) => {
+    const picked = q.options[answers[qi]];
+    const best = q.options.reduce((top, o) => (o.score > top.score ? o : top), q.options[0]);
+    // 按分数比而不是按标签比：同一题可能有多个满分选项
+    const isBest = picked.score >= best.score;
+    const tone = picked.score >= 3 ? "good" : picked.score >= 2 ? "mid" : "weak";
+
+    return '<article class="sr-item">' +
+      '<p class="sr-scene">' + escapeHTML(q.scene) + '</p>' +
+      '<p class="sr-question">' + escapeHTML(q.text) + '</p>' +
+      '<div class="sr-pick ' + tone + '">' +
+        '<p class="sr-head"><span>你的选择</span><b>' + picked.score + ' / 3</b></p>' +
+        '<p class="sr-label">' + escapeHTML(picked.label) + '</p>' +
+        '<p class="sr-note">' + escapeHTML(picked.note || "") + '</p>' +
+      '</div>' +
+      (isBest ? "" :
+        '<div class="sr-pick good">' +
+          '<p class="sr-head"><span>更稳妥的做法</span><b>' + best.score + ' / 3</b></p>' +
+          '<p class="sr-label">' + escapeHTML(best.label) + '</p>' +
+          '<p class="sr-note">' + escapeHTML(best.note || "") + '</p>' +
+        '</div>') +
+    '</article>';
+  }).join("");
+}
+
 function settleSide() {
   let earned = 0, max = 0;
   selectedQuestions.forEach((q, qi) => {
@@ -662,6 +693,8 @@ function settleSide() {
   } else {
     progEl.textContent = "支线调查进度 " + n + " / " + SIDE_QUESTS.length;
   }
+
+  renderSideReview();
 
   // 分数滚动
   const scoreEl = document.getElementById("st-score");
