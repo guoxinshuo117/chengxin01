@@ -18,7 +18,7 @@
     <section class="module-hero">
       <p class="eyebrow">Source-backed Quiz</p>
       <h1>AI 使用 12 题权威自测</h1>
-      <p class="lead">题目依据 UNESCO、WAME、MLA 和教育部公开规范改写。每题都显示来源，帮助你把直觉转化为可说明的判断。</p>
+      <p class="lead">12 道来自真实校园处境的情景题，依据 UNESCO、WAME、MLA 和教育部公开规范设计。答题时不给提示——答完再逐题回看每个选项的取舍和依据来源。</p>
     </section>
 
     <section class="quiz-layout">
@@ -56,7 +56,6 @@
         </div>
         <h2 id="quiz-question"></h2>
         <div id="quiz-options"></div>
-        <div id="quiz-source" class="quiz-source"></div>
       </section>
 
       <section id="quiz-result" class="result-panel hidden">
@@ -69,6 +68,13 @@
           <button id="quiz-submit" class="module-btn" type="button">保存匿名结果</button>
         </div>
         <p id="quiz-submit-status" class="status-line"></p>
+
+        <div class="review-head">
+          <p class="eyebrow">Review</p>
+          <h3>逐题回看</h3>
+          <p>每一条解析说的都是「为什么是这个分」，不是复述规则。真正值得停一下的是每题的灰区选项——那才是最容易走进去的地方。</p>
+        </div>
+        <div id="quiz-review" class="quiz-review"></div>
       </section>
     </section>
   </main>

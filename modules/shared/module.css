@@ -314,9 +314,6 @@ label {
   gap: 12px;
 }
 
-#quiz-card .quiz-source {
-  margin-top: 20px;
-}
 .option-btn {
   width: 100%;
   display: grid;
@@ -348,16 +345,6 @@ label {
   font-weight: 900;
 }
 
-.quiz-source {
-  margin-top: 16px;
-  padding: 13px;
-  border-radius: 8px;
-  border: 1px solid rgba(255,212,125,.24);
-  background: rgba(255,212,125,.07);
-  color: #f5e7c7;
-  font-size: 14px;
-}
-
 .score-grid,
 .policy-grid {
   display: grid;
@@ -374,6 +361,112 @@ label {
 
 .score-item span { color: var(--muted); display: block; }
 .score-item b { font-size: 30px; color: var(--cyan); }
+
+/* ===== 结果页逐题回看 ===== */
+.review-head {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.review-head h3 {
+  margin: 6px 0 8px;
+  font-size: 24px;
+}
+
+.review-head p { color: var(--muted); }
+
+.quiz-review {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.review-item {
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+}
+
+.review-question {
+  margin: 10px 0 14px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.review-pick {
+  margin-top: 10px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  border-left: 3px solid var(--faint);
+  background: rgba(255,255,255,.04);
+}
+
+.review-pick.good { border-left-color: var(--green); }
+.review-pick.mid  { border-left-color: var(--gold); }
+.review-pick.weak { border-left-color: var(--rose); }
+
+.review-pick-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--faint);
+}
+
+.review-pick-head b { color: var(--ink); letter-spacing: 0; }
+.review-pick.good .review-pick-head b { color: var(--green); }
+.review-pick.mid  .review-pick-head b { color: var(--gold); }
+.review-pick.weak .review-pick-head b { color: var(--rose); }
+
+.review-pick-label {
+  margin: 6px 0 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.review-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.review-gray {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1px dashed rgba(255,212,125,.3);
+  background: rgba(255,212,125,.05);
+}
+
+.review-gray summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.review-gray .review-note { margin-top: 9px; }
+
+.review-basis {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.review-source {
+  margin-top: 7px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.review-source a { color: var(--cyan); }
 
 .pledge-wall {
   display: grid;
