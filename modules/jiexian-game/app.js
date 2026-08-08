@@ -139,9 +139,6 @@ function showTitle() {
   show("title");
 }
 
-// ============ 总站板块 ============
-const PLEDGE_KEY = "jiexian_pledges_v1";
-
 function escapeHTML(str) {
   return String(str || "").replace(/[&<>"']/g, ch => ({
     "&": "&amp;",
@@ -150,128 +147,6 @@ function escapeHTML(str) {
     '"': "&quot;",
     "'": "&#39;"
   }[ch]));
-}
-
-function readPledges() {
-  try {
-    const raw = localStorage.getItem(PLEDGE_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr.slice(0, 12) : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function writePledges(items) {
-  try {
-    localStorage.setItem(PLEDGE_KEY, JSON.stringify(items.slice(0, 12)));
-  } catch (e) {}
-}
-
-function renderQuizHub() {
-  const box = document.getElementById("quiz-hub-grid");
-  if (!box) return;
-  box.innerHTML = SIDE_QUESTS.map((sq, i) => {
-    const done = save.sideDone[sq.dim];
-    const status = done == null ? "未完成" : done + "%";
-    const desc = sq.desc || "完成 3 道贴近校园生活的情景题，记录这个维度的边界感。";
-    return '<article class="portal-card quiz-hub-card">' +
-      '<p class="portal-card-tag">' + escapeHTML(sq.place) + '</p>' +
-      '<h3>' + escapeHTML(sq.title) + '</h3>' +
-      '<p>' + escapeHTML(desc) + '</p>' +
-      '<div class="portal-card-foot"><span>' + escapeHTML(sq.npc.name) + '</span><b>' + status + '</b></div>' +
-      '<button class="btn-ghost btn-mini" data-quiz-idx="' + i + '">开始调查</button>' +
-      '</article>';
-  }).join("");
-  box.querySelectorAll("[data-quiz-idx]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const sq = SIDE_QUESTS[Number(btn.dataset.quizIdx)];
-      if (!sq) return;
-      ensureAudio();
-      sfx.tap();
-      beginSideQuiz(sq);
-    });
-  });
-}
-
-function renderCases() {
-  const box = document.getElementById("case-grid");
-  if (!box) return;
-  box.innerHTML = PORTAL_CASES.map(item => (
-    '<article class="portal-card case-card">' +
-      '<p class="portal-card-tag">' + escapeHTML(item.tag) + '</p>' +
-      '<h3>' + escapeHTML(item.title) + '</h3>' +
-      '<p><b>风险：</b>' + escapeHTML(item.risk) + '</p>' +
-      '<p><b>边界：</b>' + escapeHTML(item.line) + '</p>' +
-      '<p><b>建议：</b>' + escapeHTML(item.action) + '</p>' +
-    '</article>'
-  )).join("");
-}
-
-function renderPolicies() {
-  const box = document.getElementById("policy-list");
-  if (!box) return;
-  box.innerHTML = PORTAL_POLICIES.map(item => (
-    '<article class="policy-item">' +
-      '<p class="portal-card-tag">' + escapeHTML(item.source) + '</p>' +
-      '<h3>' + escapeHTML(item.title) + '</h3>' +
-      '<ul>' + item.points.map(p => '<li>' + escapeHTML(p) + '</li>').join("") + '</ul>' +
-      '<p class="policy-takeaway">' + escapeHTML(item.takeaway) + '</p>' +
-    '</article>'
-  )).join("");
-}
-
-function renderPledges() {
-  const promptBox = document.getElementById("pledge-prompts");
-  const wall = document.getElementById("pledge-wall");
-  if (promptBox) {
-    promptBox.innerHTML = PORTAL_PLEDGE_PROMPTS.map(text =>
-      '<button class="pledge-prompt" data-pledge-template="' + escapeHTML(text) + '">' + escapeHTML(text) + '</button>'
-    ).join("");
-    promptBox.querySelectorAll("[data-pledge-template]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.getElementById("pledge-input").value = btn.dataset.pledgeTemplate;
-      });
-    });
-  }
-  if (!wall) return;
-  const pledges = readPledges();
-  wall.innerHTML = pledges.length
-    ? pledges.map((text, i) => '<article class="pledge-note"><span>#' + String(i + 1).padStart(2, "0") + '</span><p>' + escapeHTML(text) + '</p></article>').join("")
-    : '<p class="empty-note">还没有寄语。第一句可以很短，只要足够清楚。</p>';
-}
-
-function renderProjectNotes() {
-  const box = document.getElementById("project-notes");
-  if (!box) return;
-  box.innerHTML = PORTAL_PROJECT_NOTES.map(item => (
-    '<article class="portal-card">' +
-      '<p class="portal-card-tag">PROJECT</p>' +
-      '<h3>' + escapeHTML(item.title) + '</h3>' +
-      '<p>' + escapeHTML(item.text) + '</p>' +
-    '</article>'
-  )).join("");
-}
-
-function renderStudioTasks() {
-  const box = document.getElementById("studio-tasks");
-  if (!box) return;
-  box.innerHTML = PORTAL_STUDIO_TASKS.map(item => (
-    '<article class="portal-card studio-card">' +
-      '<p class="portal-card-tag">' + escapeHTML(item.status) + '</p>' +
-      '<h3>' + escapeHTML(item.title) + '</h3>' +
-      '<p>' + escapeHTML(item.desc) + '</p>' +
-    '</article>'
-  )).join("");
-}
-
-function renderPortal() {
-  renderQuizHub();
-  renderCases();
-  renderPolicies();
-  renderPledges();
-  renderProjectNotes();
-  renderStudioTasks();
 }
 
 // ============ 任务横幅 ============
@@ -1589,33 +1464,8 @@ document.getElementById("btn-enter").addEventListener("click", () => {
   showMap();
 });
 
-document.getElementById("btn-quiz-map")?.addEventListener("click", () => {
-  ensureAudio();
-  sfx.tap();
-  showMap();
-});
-
-document.getElementById("btn-pledge-add")?.addEventListener("click", () => {
-  const input = document.getElementById("pledge-input");
-  if (!input) return;
-  const text = input.value.trim().replace(/\s+/g, " ");
-  if (!text) return;
-  const items = [text, ...readPledges()].slice(0, 12);
-  writePledges(items);
-  input.value = "";
-  renderPledges();
-  sfx.pick();
-});
-
-document.getElementById("btn-pledge-clear")?.addEventListener("click", () => {
-  writePledges([]);
-  renderPledges();
-  sfx.tap();
-});
-
 (function init() {
   setupCoordDebug();
-  renderPortal();
   renderMute();
   const hasProgress = save.mainIdx > 0 || Object.keys(save.sideDone).length > 0 || save.endings.length > 0;
   if (hasProgress) {

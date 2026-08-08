@@ -36,13 +36,9 @@ sourceUrl 可以为空字符串。
 scene, dimension, text, options
 options 每项字段 label, score。
 """,
-    "project": """
-你是高校诚信教育申报作品《界线》的项目秘书。请生成 8 个项目档案条目，用于总站“项目档案”模块。
-要求：突出诚信教育申报、纯前端、互动游戏板块、AI 本地生产管线、Claude 审核、推广与结项。
-只输出 JSON 数组。每项字段：
-type, title, summary, status, href
-href 可以为空字符串。
-""",
+    # 注意：不要用 AI 生成任何"项目进度/成果状态"类内容。
+    # 这类内容必须由项目负责人根据事实手写——AI 会编造出看似合理的假进度，
+    # 而这与本项目的学术诚信主题直接冲突。历史上的 "project" 提示词已因此移除。
     "review": """
 你是 Claude 审核前的预审助手。请生成《界线》项目审核清单。
 只输出 JSON 数组。每项字段：
@@ -56,7 +52,6 @@ PUBLISH_TARGETS = {
     "cases": ("cases.js", "JIEXIAN_CASES"),
     "policies": ("policies.js", "JIEXIAN_POLICIES"),
     "questions": ("questions.js", "JIEXIAN_QUESTIONS"),
-    "project": ("project.js", "JIEXIAN_PROJECT_ITEMS"),
 }
 
 

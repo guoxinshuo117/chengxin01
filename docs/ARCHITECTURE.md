@@ -16,7 +16,6 @@
 - `modules/policy/`：政策摘要壳。
 - `modules/quiz/`：匿名自测、算分、提交汇总结果。
 - `modules/pledge/`：本机寄语墙 + 匿名提交。
-- `modules/project-archive/`：项目档案入口。
 
 ## 约束
 

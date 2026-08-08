@@ -12,8 +12,7 @@ window.JIEXIAN_CASES = [
       "发现提交内容有误时，主动更正和沉默等待会造成什么不同后果？"
     ],
     sources: [
-      { org: "Stanford Board of Trustees", title: "Special Committee materials", url: "https://boardoftrustees.stanford.edu/special-committee/" },
-      { org: "Scientific Panel", title: "Final Report PDF", url: "https://boardoftrustees.stanford.edu/wp-content/uploads/sites/5/2023/07/Scientific-Panel-Final-Report.pdf" }
+      { org: "Stanford Board of Trustees", title: "Scientific Panel Final Report (PDF)", url: "https://boardoftrustees.stanford.edu/wp-content/uploads/sites/5/2023/07/Scientific-Panel-Final-Report.pdf" }
     ]
   },
   {

@@ -1,6 +1,6 @@
 # 《界线》AI 时代学术诚信教育总站
 
-这是一个新的干净框架项目，位于 `E:\AI\项目\诚信\jiexian-edu-portal`。
+《界线》是 2026 年「筑梦基金」立项作品，面向大学生的 AI 时代学术诚信教育站点。纯静态前端，部署在 GitHub Pages。
 
 ## 定位
 
@@ -17,7 +17,6 @@
 - `modules/policy/`：政策法律模块壳。
 - `modules/quiz/`：AI 使用自测模块壳。
 - `modules/pledge/`：留言寄语模块壳。
-- `modules/project-archive/`：项目档案模块壳。
 - `content/drafts/`：AI 生成草稿落点。
 - `content/published/`：人工确认后的正式内容。
 - `ai-workflow/inbox/`：其他 AI 的输入交付口。
@@ -36,8 +35,9 @@ API key 只允许放在本机环境变量或私有 `.env`。不要写入前端�
 - 案例：编辑 `content/published/cases.js`。
 - 政策：编辑 `content/published/policies.js`。
 - 自测：编辑 `content/published/questions.js`。
-- 项目档案：编辑 `content/published/project.js`。
 - 具体字段见 `docs/CONTENT_SCHEMA.md`。
+
+项目进度、成果状态等申报类内容一律手写，不经 AI 生成——AI 会编出看似合理的假进度，这与本项目主题直接冲突。
 
 ## 数据后端（二阶段）
 
