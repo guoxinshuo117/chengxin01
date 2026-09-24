@@ -4,25 +4,11 @@
   box-sizing: border-box;
 }
 
-:root {
-  --ink: #fdfdfc;
-  --ink-soft: #d6d3d1;
-  --ink-faint: #a8a29e;
-  --paper: #0c0a09;
-  --card: rgba(28, 25, 23, 0.4);
-  --line: rgba(255, 255, 255, 0.15);
-  --accent: #818cf8;
-  --accent-soft: rgba(129, 140, 248, 0.15);
-  --teal: #2dd4bf;
-  --amber: #fbbf24;
-  --rose: #fb7185;
-  --seal: #ef4444;
-  --serif: Georgia, "Songti SC", "SimSun", serif;
-}
+/* 颜色/字体令牌统一来自 ../../assets/tokens.css，本文件不再自定义 :root。 */
 
 body {
-  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: radial-gradient(circle at 15% 50%, #1e1b4b, #000000 60%);
+  font-family: var(--jx-sans);
+  background: radial-gradient(circle at 15% 50%, #131a2e, var(--jx-ground-deep) 60%);
   color: var(--ink);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -32,12 +18,28 @@ body::before {
   content: "";
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
-  background: 
-    radial-gradient(circle at top left, rgba(129,140,248,0.25), transparent 40%),
-    radial-gradient(circle at bottom right, rgba(45,212,191,0.15), transparent 40%);
+  background:
+    radial-gradient(circle at top left, var(--jx-beam-soft), transparent 42%),
+    radial-gradient(circle at bottom right, rgba(70, 201, 160, .09), transparent 40%);
   z-index: -1;
   pointer-events: none;
   animation: bgPulse 8s infinite alternate ease-in-out;
+}
+
+/* 仪器栅格：与总站同一套背景语言，让跳转不再像换了个网站 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    linear-gradient(var(--jx-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--jx-line) 1px, transparent 1px);
+  background-size: var(--jx-grid) var(--jx-grid);
+  mask-image: linear-gradient(180deg, #000, transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 72%);
 }
 
 @keyframes bgPulse {
@@ -295,12 +297,6 @@ body::before {
   width: 14px;
   height: 14px;
 }
-
-.tag-story {
-  color: var(--seal);
-  background: #fbeeec;
-}
-
 .step {
   font-size: 13px;
   color: var(--ink-faint);
@@ -650,7 +646,7 @@ body::before {
   flex-shrink: 0;
   width: 9px;
   height: 9px;
-  background: #d8c08a;
+  background: var(--jx-gold);
   transform: rotate(45deg);
   transition: transform 0.25s, background 0.25s;
 }
@@ -679,7 +675,7 @@ body::before {
 }
 
 .vn-choice-btn.choice-picked {
-  border-color: #d8c08a;
+  border-color: var(--jx-gold);
   background: rgba(216, 192, 138, 0.14);
   pointer-events: none;
 }
@@ -744,7 +740,6 @@ body::before {
   border-color: #fff;
 }
 
-
 .deltas-badges {
   display: flex;
   justify-content: center;
@@ -805,14 +800,6 @@ body::before {
 .stat-pulse {
   animation: statPulse 0.5s ease;
 }
-
-.story-text {
-  font-family: var(--serif);
-  font-size: 16.5px;
-  line-height: 1.95;
-  margin-bottom: 22px;
-}
-
 .consequence {
   background: var(--card);
   border: 1.5px solid var(--line);
@@ -821,14 +808,6 @@ body::before {
   margin-top: 6px;
   animation: slideIn 0.3s ease;
 }
-
-.conseq-text {
-  font-family: var(--serif);
-  font-size: 15px;
-  line-height: 1.85;
-  color: var(--ink-soft);
-}
-
 .deltas {
   display: flex;
   flex-wrap: wrap;
@@ -846,15 +825,6 @@ body::before {
   padding-top: 12px;
   border-top: 1px dashed var(--line);
 }
-
-.check-tag {
-  text-align: center;
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: var(--ink-faint);
-  margin-bottom: 8px;
-}
-
 #btn-next {
   margin-top: 14px;
 }
@@ -943,54 +913,6 @@ body::before {
   display: block;
   margin: 8px auto 4px;
 }
-
-.r-tips {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 20px 20px 16px;
-  margin: 16px 0 10px;
-  text-align: left;
-}
-
-.tips-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 12px;
-}
-
-.tip-item {
-  position: relative;
-  font-size: 13.5px;
-  color: var(--ink-soft);
-  line-height: 1.6;
-  margin-bottom: 10px;
-  padding-left: 14px;
-}
-
-.tip-item::before {
-  content: "·";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--accent);
-  font-weight: bold;
-  font-size: 22px;
-  line-height: 1;
-}
-
-.tip-item:last-child {
-  margin-bottom: 0;
-}
-
-.share-hint {
-  text-align: center;
-  font-size: 13px;
-  color: var(--ink-faint);
-  margin: 20px 0 14px;
-}
-
 /* ---------- 结局页 ---------- */
 .stats-final {
   margin: 18px 0;
@@ -1161,7 +1083,10 @@ body::before {
 .map-viewport {
   position: fixed;
   inset: 0;
-  background: #07070f;
+  /* 白天校园天光（原为夜色 #07070f，2026 改版后统一在此定义） */
+  background:
+    radial-gradient(circle at 72% 18%, rgba(255, 214, 127, .28), transparent 26%),
+    linear-gradient(180deg, #c8f4ff 0%, #78b8cf 46%, #173549 100%);
   z-index: 500;
   overflow: hidden;
 }
@@ -1174,6 +1099,7 @@ body::before {
   aspect-ratio: 16 / 9;
   width: min(100vw, calc(100vh * 16 / 9));
   width: min(100vw, calc(100dvh * 16 / 9));
+  filter: saturate(1.12) brightness(1.18);
 }
 
 .map-stage svg {
@@ -1224,7 +1150,7 @@ body::before {
 
 /* 主线：金色菱形 */
 .mk-main .mk-icon {
-  background: linear-gradient(135deg, #ecd9a8, #c9a96a);
+  background: linear-gradient(135deg, var(--jx-gold-hi), var(--jx-gold-dim));
   transform: rotate(45deg);
   border-radius: 4px;
   box-shadow: 0 0 18px rgba(216, 192, 138, 0.65), 0 0 40px rgba(216, 192, 138, 0.25);
@@ -1303,8 +1229,8 @@ body::before {
 }
 
 .mk-arch.pulse .mk-icon {
-  border-color: #d8c08a;
-  color: #ecd9a8;
+  border-color: var(--jx-gold);
+  color: var(--jx-gold-hi);
   box-shadow: 0 0 16px rgba(216, 192, 138, 0.5);
 }
 
@@ -1379,7 +1305,7 @@ body::before {
   font-size: 19px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #f8fbff;
+  color: var(--jx-title);
   text-shadow: 0 2px 12px rgba(4, 12, 24, 0.55);
   display: flex;
   align-items: center;
@@ -1441,7 +1367,7 @@ body::before {
   width: 232px;
   background: rgba(8, 8, 16, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.13);
-  border-left: 3px solid #d8c08a;
+  border-left: 3px solid var(--jx-gold);
   border-radius: 10px;
   padding: 13px 16px 11px;
   cursor: pointer;
@@ -1452,13 +1378,13 @@ body::before {
 
 .map-tracker:hover {
   border-color: rgba(255, 255, 255, 0.3);
-  border-left-color: #ecd9a8;
+  border-left-color: var(--jx-gold-hi);
 }
 
 .qt-kicker {
   font-size: 11px;
   letter-spacing: 4px;
-  color: #d8c08a;
+  color: var(--jx-gold);
   margin-bottom: 6px;
 }
 
@@ -1513,9 +1439,6 @@ body::before {
   display: flex;
   flex-direction: column;
   gap: 7px;
-}
-
-.vn-stats {
   background: rgba(8, 8, 16, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
@@ -1598,7 +1521,7 @@ body::before {
 .qb-kicker {
   font-size: 14px;
   letter-spacing: 7px;
-  color: #d8c08a;
+  color: var(--jx-gold);
   opacity: 0;
 }
 
@@ -1606,7 +1529,7 @@ body::before {
   width: 0;
   height: 1.5px;
   margin: 20px auto;
-  background: linear-gradient(90deg, transparent, #c7d2fe 30%, #c7d2fe 70%, transparent);
+  background: linear-gradient(90deg, transparent, var(--jx-beam-hi) 30%, var(--jx-beam-hi) 70%, transparent);
 }
 
 .qb-title {
@@ -1686,7 +1609,7 @@ body::before {
 }
 
 .settle-progress b {
-  color: #d8c08a;
+  color: var(--jx-gold);
   font-weight: 600;
 }
 
@@ -1813,7 +1736,7 @@ body::before {
   font-size: 15px;
   letter-spacing: 10px;
   text-indent: 10px;
-  color: #d8c08a;
+  color: var(--jx-gold);
   margin-bottom: 22px;
   animation: fadeIn 0.9s ease;
 }
@@ -1836,7 +1759,7 @@ body::before {
 }
 
 .arch-count {
-  color: #d8c08a;
+  color: var(--jx-gold);
   margin-left: 6px;
   letter-spacing: 1px;
 }
@@ -1890,7 +1813,7 @@ body::before {
   right: 10px;
   font-size: 10px;
   letter-spacing: 2px;
-  color: #d8c08a;
+  color: var(--jx-gold);
   border: 1px solid rgba(216, 192, 138, 0.55);
   border-radius: 3px;
   padding: 1px 7px;
@@ -1982,7 +1905,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: 600;
-  background: #05050c;
+  background: #caeff7;   /* 白天场景底色（原 #05050c 夜色） */
   overflow: hidden;
 }
 
@@ -1992,7 +1915,7 @@ body::before {
   background-size: cover;
   background-position: center;
   animation: bgPan 22s infinite alternate linear;
-  filter: brightness(1.06) saturate(1.07) contrast(1.02);
+  filter: brightness(1.22) saturate(1.12) contrast(.98);
 }
 
 /* 地面阴影 + 暗角：让剪影与热点「坐进」画面 */
@@ -2001,12 +1924,12 @@ body::before {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 118%, rgba(0, 0, 0, 0.4), transparent 60%),
-    radial-gradient(ellipse at 50% 42%, transparent 58%, rgba(0, 0, 0, 0.3));
+    linear-gradient(180deg, rgba(255, 250, 222, .20), transparent 38%),
+    radial-gradient(ellipse at 50% 118%, rgba(16, 39, 43, .38), transparent 62%);
 }
 
 .scene-night .scene-bg {
-  filter: brightness(0.9) saturate(0.96);
+  filter: brightness(1.04) saturate(1.02);
 }
 
 .scene-chip {
@@ -2089,7 +2012,7 @@ body::before {
   content: "";
   position: absolute;
   inset: 2px;
-  background: linear-gradient(135deg, #ecd9a8, #c9a96a);
+  background: linear-gradient(135deg, var(--jx-gold-hi), var(--jx-gold-dim));
   transform: rotate(45deg);
   border-radius: 3px;
   box-shadow: 0 0 14px rgba(216, 192, 138, 0.75);
@@ -2127,7 +2050,7 @@ body::before {
   content: "";
   position: absolute;
   inset: 3px;
-  background: #c7d2fe;
+  background: var(--jx-beam-hi);
   border-radius: 50%;
   box-shadow: 0 0 12px rgba(199, 210, 254, 0.85);
 }
@@ -2142,7 +2065,7 @@ body::before {
 }
 
 .hs-prop.gold .hs-dot::before {
-  background: #ecd9a8;
+  background: var(--jx-gold-hi);
   box-shadow: 0 0 14px rgba(216, 192, 138, 0.9);
 }
 
@@ -2206,7 +2129,7 @@ body::before {
 .toast-from {
   font-size: 12px;
   letter-spacing: 3px;
-  color: #d8c08a;
+  color: var(--jx-gold);
   margin-bottom: 7px;
 }
 
@@ -2236,7 +2159,7 @@ body::before {
 }
 
 .toast-btn:hover {
-  border-color: #d8c08a;
+  border-color: var(--jx-gold);
   background: rgba(216, 192, 138, 0.1);
 }
 
@@ -2334,8 +2257,9 @@ body::before {
 .map-stage svg { display: none; }
 .map-illus {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; display: block; border-radius: 4px;
-  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(1.06);
+  object-fit: cover; display: block; border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.32);
+  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(1.02);
   transform-origin: center;
   transition: transform 0.12s ease-out;
 }
@@ -2347,16 +2271,18 @@ body::before {
 
 /* ---- 场景里的真立绘热点（替换剪影）+ 场景粒子 ---- */
 .hs-fig-pic { display: block; width: 100%; height: auto; }
+/* 角色微动作交给 live.js，这里关掉 CSS keyframe 防 transform 冲突。
+   宽度用 --npc-scale（live.js 按景深注入）做每个 NPC 的远近缩放。 */
 .hs-fig-real {
-  width: clamp(96px, 17vh, 168px);
+  width: clamp(82px, calc(15vh * var(--npc-scale, 1)), 152px);
   filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)) drop-shadow(0 0 16px rgba(99,102,241,0.28));
+  animation: none;
+  transform-origin: bottom center;
 }
 .scene-particles { z-index: 1; }
 
-/* ---- 角色微动作交给 live.js（关掉 CSS keyframe 防 transform 冲突）---- */
 .vn-character { transform-origin: bottom center; }
-.vn-character.active { animation: none !important; }
-.hs-fig-real { animation: none !important; transform-origin: bottom center; }
+.vn-character.active { animation: none; }
 
 /* ================= 电影层：界线转场 / 飘动光束 / 颗粒 ================= */
 #line-wipe { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; opacity: 0; }
@@ -2421,8 +2347,7 @@ body::before {
 
 .portal-grid {
   display: grid;
-  /* auto-fit：标题屏现在只挂一个交叉入口，以后加回多个也不会塌成 1/3 宽 */
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 28px;
 }
@@ -2431,6 +2356,7 @@ body::before {
   min-height: 150px;
   padding: 18px 18px 16px;
   text-align: left;
+  text-decoration: none;
   color: var(--ink);
   background: rgba(8, 8, 16, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -2460,7 +2386,7 @@ body::before {
   width: 34px;
   height: 34px;
   margin-bottom: 12px;
-  color: #d8c08a;
+  color: var(--jx-gold);
   border: 1px solid rgba(216, 192, 138, 0.45);
   border-radius: 8px;
   font-weight: 700;
@@ -2479,159 +2405,6 @@ body::before {
   font-size: 12.5px;
   line-height: 1.65;
 }
-
-.portal-page {
-  padding-top: 34px;
-}
-
-.portal-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 18px;
-  color: var(--ink-soft);
-  background: rgba(8, 8, 16, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  padding: 7px 14px;
-  font-family: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.portal-back:hover {
-  color: var(--ink);
-  border-color: rgba(255, 255, 255, 0.36);
-}
-
-.portal-lead {
-  max-width: 720px;
-  margin: -8px auto 22px;
-  text-align: center;
-  color: var(--ink-soft);
-  font-size: 14px;
-}
-
-.portal-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.portal-card,
-.policy-item,
-.pledge-box,
-.pledge-note,
-.empty-note {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.portal-card,
-.policy-item {
-  padding: 18px 18px 16px;
-}
-
-.portal-card-tag {
-  color: #d8c08a;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-bottom: 10px;
-}
-
-.portal-card h3,
-.policy-item h3 {
-  font-size: 18px;
-  line-height: 1.35;
-  margin-bottom: 10px;
-}
-
-.portal-card p,
-.policy-item p,
-.policy-item li {
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  line-height: 1.7;
-}
-
-.portal-card p + p {
-  margin-top: 8px;
-}
-
-.portal-card b {
-  color: var(--ink);
-}
-
-.portal-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 14px 0;
-  color: var(--ink-faint);
-  font-size: 12px;
-}
-
-.portal-card-foot b {
-  color: var(--teal);
-}
-
-.btn-mini {
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-size: 13px;
-}
-
-.portal-actions {
-  max-width: 260px;
-  margin: 22px auto 0;
-}
-
-.policy-list {
-  display: grid;
-  gap: 14px;
-}
-
-.policy-item ul {
-  margin: 8px 0 12px 18px;
-}
-
-.policy-takeaway {
-  border-top: 1px dashed var(--line);
-  padding-top: 12px;
-  color: var(--ink) !important;
-}
-
-.pledge-box {
-  padding: 20px;
-  margin-bottom: 18px;
-}
-
-.pledge-prompts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.pledge-prompt {
-  color: var(--ink-soft);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-family: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-}
-
-.pledge-prompt:hover {
-  color: var(--ink);
-  border-color: rgba(216, 192, 138, 0.5);
-}
-
 #pledge-input {
   display: block;
   width: 100%;
@@ -2652,46 +2425,10 @@ body::before {
   outline: none;
   border-color: rgba(216, 192, 138, 0.62);
 }
-
-.pledge-wall {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.pledge-note,
-.empty-note {
-  padding: 16px 18px;
-}
-
-.pledge-note span {
-  display: block;
-  color: #d8c08a;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-bottom: 8px;
-}
-
-.pledge-note p,
-.empty-note {
-  color: var(--ink-soft);
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.empty-note {
-  grid-column: 1 / -1;
-  text-align: center;
-}
-
 @media (max-width: 760px) {
   .portal-title {
     padding-top: 7vh;
-  }
-
-  .portal-grid,
-  .portal-card-grid,
-  .pledge-wall {
+  }.portal-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2706,12 +2443,9 @@ body::before {
   }
 }
 
-/* ===== 2026 redesign: daytime campus and in-scene quiz ===== */
-.map-viewport {
-  background:
-    radial-gradient(circle at 72% 18%, rgba(255, 214, 127, .28), transparent 26%),
-    linear-gradient(180deg, #c8f4ff 0%, #78b8cf 46%, #173549 100%) !important;
-}
+/* ===== 2026 改版：白天校园 + 场景内答题 =====
+   注：这一节原先用 !important 覆盖前面自己的规则。
+   2026-08-11 已把各处最终值合并回原定义，这里只保留本节独有的新增规则。 */
 
 .map-viewport::after {
   content: "";
@@ -2722,16 +2456,6 @@ body::before {
     linear-gradient(180deg, rgba(255,255,255,.22), transparent 30%),
     radial-gradient(ellipse at 50% 112%, rgba(3, 10, 18, .46), transparent 48%);
   z-index: 1;
-}
-
-.map-stage {
-  filter: saturate(1.12) brightness(1.18);
-}
-
-.map-illus {
-  border-radius: 8px !important;
-  box-shadow: 0 24px 80px rgba(0,0,0,.32);
-  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(1.02);
 }
 
 #map-markers,
@@ -2745,34 +2469,16 @@ body::before {
 
 .mk-label,
 .hs-name {
-  color: #f5fbff;
+  color: var(--jx-title);
   background: rgba(8, 25, 38, .72);
   border-color: rgba(255, 255, 255, .28);
   box-shadow: 0 10px 28px rgba(0,0,0,.22);
 }
 
-.scene-container {
-  background: #caeff7 !important;
-}
-
-.scene-bg {
-  filter: brightness(1.22) saturate(1.12) contrast(.98) !important;
-}
-
-.scene-bg::after {
-  background:
-    linear-gradient(180deg, rgba(255, 250, 222, .20), transparent 38%),
-    radial-gradient(ellipse at 50% 118%, rgba(16, 39, 43, .38), transparent 62%) !important;
-}
-
-.scene-night .scene-bg {
-  filter: brightness(1.04) saturate(1.02) !important;
-}
-
 .scene-chip,
 .scene-toast,
 .scene-quiz-panel {
-  color: #f4fbff;
+  color: var(--jx-title);
   background: linear-gradient(135deg, rgba(9, 31, 46, .78), rgba(5, 15, 28, .70));
   border: 1px solid rgba(209, 246, 255, .24);
   box-shadow: 0 24px 70px rgba(0,0,0,.34);
@@ -2811,7 +2517,7 @@ body::before {
   height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(255,255,255,.22);
-  color: #f4fbff;
+  color: var(--jx-title);
   background: rgba(255,255,255,.08);
   cursor: pointer;
 }
@@ -2829,7 +2535,7 @@ body::before {
   align-items: center;
   width: 100%;
   text-align: left;
-  color: #eefbff;
+  color: var(--jx-title);
   border: 1px solid rgba(209,246,255,.22);
   border-radius: 10px;
   background: rgba(255,255,255,.06);
@@ -2859,20 +2565,12 @@ body::before {
   height: 28px;
   border-radius: 8px;
   background: rgba(102,232,255,.14);
-  color: #66e8ff;
+  color: var(--jx-beam);
   font-weight: 900;
 }
 
 .portal-title {
   max-width: 760px;
-}
-
-.portal-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
-
-.portal-tile {
-  text-decoration: none;
 }
 
 @media (max-width: 680px) {
@@ -2881,7 +2579,8 @@ body::before {
     padding: 14px;
   }
   .portal-grid {
-    grid-template-columns: 1fr !important;
+    /* 基础规则不再带 !important，靠源码顺序覆盖即可 */
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2901,7 +2600,7 @@ body::before {
   padding: 0 16px;
   border: 1px solid rgba(255,255,255,.26);
   border-radius: 10px;
-  color: #f6fbff;
+  color: var(--jx-title);
   background: rgba(8, 25, 38, .58);
   box-shadow: 0 12px 36px rgba(0,0,0,.28);
   text-decoration: none;
@@ -2939,16 +2638,12 @@ body::before {
   padding: 8px 10px;
   border: 1px solid rgba(102,232,255,.34);
   border-radius: 8px;
-  color: #dffbff;
+  color: var(--jx-title);
   background: rgba(3, 10, 18, .76);
   font: 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
   pointer-events: none;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-}
-
-.hs-fig-real {
-  width: clamp(82px, calc(15vh * var(--npc-scale, 1)), 152px);
 }
 
 @media (max-width: 680px) {

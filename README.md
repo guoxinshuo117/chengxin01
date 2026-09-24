@@ -11,18 +11,36 @@
 ## 目录
 
 - `index.html`：总站首页。
-- `data/site.config.js`：总站模块、流程配置。
+- `assets/tokens.css`：**全站设计令牌（颜色/字体/切边/层深）唯一来源**，改配色只动这里。
+- `data/site.config.js`：主链路五段（`chapters`）与首页内容配置。
 - `data/collection.config.js`：数据收集开关 + 页面隐私文案（两者由同一处驱动）。
 - `modules/jiexian-game/`：校园地图互动游戏，核心体验板块。
 - `modules/quiz/`：12 题 AI 使用自测，带逐题解析。
-- `modules/cases/`：诚信案例。
-- `modules/policy/`：法律与校规边界。
+- `modules/evidence/`：证据库（真实案例 + 法规条文合并为一层，共用筛选）。
 - `modules/pledge/`：留言寄语。
 - `modules/shared/`：跨模块的提交层、样式和工具。
 - `content/drafts/`：AI 生成草稿落点（不发布）。
 - `content/published/`：人工确认后的正式内容。
 - `backend/cloudbase/`：CloudBase 云函数数据后端。
+- `tools/serve.py`：本地预览服务器（禁用缓存）。
+- `tools/stamp_version.py`：给 css/js 引用打版本号，上线前必跑。
 - `docs/`：项目文档。
+
+## 本地预览
+
+```
+python tools/serve.py
+```
+
+打开 http://localhost:8123 。这个服务器对所有响应发 `no-store`，改完代码直接刷新即可。
+（不要用 `python -m http.server`：它会让浏览器缓存 css/js，改了看不到变化，很容易误判成「改了没效果」。）
+
+## 主链路
+
+四个模块是一条有先后的链，不是并列入口：
+`01 测量 → 02 代入 → 03 取证 → 04 留痕`。首页另有一道 `00 校准` 题作为入口。
+顺序定义在 `data/site.config.js` 的 `chapters`，改顺序要同步内页首屏编号和底部「下一段」链接，
+详见 `docs/ARCHITECTURE.md`。
 
 ## 安全与内容红线
 

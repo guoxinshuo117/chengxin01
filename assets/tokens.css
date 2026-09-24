@@ -1,0 +1,245 @@
+/* ============================================================================
+   《界线》统一设计变量层 · Boundary OS Design Tokens
+   ----------------------------------------------------------------------------
+   全站唯一的颜色/字体/切边/层深来源。总站、五个模块、游戏都引这一个文件。
+   以后要调配色，只改这里，三套页面同时变。不要在别处再写 :root。
+
+   风格定调：精密仪器（光学测量），不是赛博朋克。
+   - 低饱和靛蓝光束 + 冷灰蓝中性色 + 纸白
+   - 发丝级细线、直角切边，层深靠阴影和描边而不是发光
+   - 语义色（线内/越线/需说明）与主色分开，不混用
+
+   文件底部是「兼容层」：把三套 CSS 里原有的旧变量名映射到新令牌，
+   这样 3400 行既有样式不用逐条重写，改令牌就能整体换肤。
+   ========================================================================== */
+
+:root {
+
+  /* ── 底色 / Ground ──────────────────────────────────────────────────── */
+  --jx-ground:       #070B12;               /* 页面底 */
+  --jx-ground-deep:  #04070C;               /* 渐变收尾用的更深一档 */
+  --jx-surface:      #0C1119;               /* 卡片面 */
+  --jx-surface-2:    #111925;               /* 次级面：输入框、内嵌块 */
+  --jx-glass:        rgba(12, 17, 25, .62); /* 毛玻璃面 */
+  --jx-glass-strong: rgba(17, 25, 37, .78);
+
+  /* ── 线 / Rules ─────────────────────────────────────────────────────── */
+  --jx-line:         rgba(158, 178, 208, .16);
+  --jx-line-strong:  rgba(158, 178, 208, .32);
+  --jx-line-beam:    rgba(110, 140, 255, .34);
+
+  /* ── 文字 / Type colour ─────────────────────────────────────────────── */
+  --jx-title:        #EDF2F9;   /* 标题（纸白） */
+  --jx-body:         #C2CDDC;   /* 正文 */
+  --jx-muted:        #7E8DA3;   /* 次要说明 */
+  --jx-faint:        #5C6A7E;   /* 最弱：页脚、时间戳 */
+
+  /* ── 光束 / Accent ──────────────────────────────────────────────────── */
+  --jx-beam:         #6E8CFF;
+  --jx-beam-hi:      #93A9FF;                    /* 悬停提亮 */
+  --jx-beam-soft:    rgba(110, 140, 255, .14);   /* 大面积铺底 */
+  --jx-beam-glow:    rgba(110, 140, 255, .40);   /* 光晕 */
+  --jx-on-beam:      #05080D;                    /* 光束实底上的文字 */
+
+  /* ── 语义 / Semantic —— 与主色分开，不当装饰用 ──────────────────────── */
+  --jx-safe:         #46C9A0;   /* 线内 · 可以辅助 */
+  --jx-cross:        #FF7A5C;   /* 越线 */
+  --jx-warn:         #E8B45C;   /* 需要说明 · 灰色地带 */
+
+  /* ── 档案金 / Archive —— 游戏的主线任务与档案印章专用 ────────────────── */
+  /* 独立于 --jx-warn：那个是「灰色地带」的语义，这个是「主线/存档」的标识。
+     从原 #d8c08a 调冷一档，让它能和靛蓝光束共处而不打架。 */
+  --jx-gold:     #D4BC8B;
+  --jx-gold-hi:  #E7D5AA;
+  --jx-gold-dim: #B39B66;
+
+  /* ── 字体 ───────────────────────────────────────────────────────────── */
+  /* 正文中文优先本地系统字体，避免 CDN 依赖和 FOUT */
+  --jx-sans:  "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI",
+              "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* 等宽用于编号、标签、数据 —— 仪器读数的质感来自这一支 */
+  --jx-mono:  ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas,
+              "SFMono-Regular", Menlo, monospace;
+  --jx-serif: Georgia, "Songti SC", "SimSun", serif;
+
+  /* ── 切边 / Radius —— 仪器是直角的 ──────────────────────────────────── */
+  --jx-r-0:    0;
+  --jx-r-1:    2px;    /* 卡片、按钮 */
+  --jx-r-2:    3px;    /* 大面板 */
+  --jx-r-pill: 2px;    /* 原本 999px 的胶囊统一收成近直角 */
+
+  /* ── 层深 / Depth ───────────────────────────────────────────────────── */
+  --jx-d-1: 0 1px 0 rgba(255, 255, 255, .03);
+  --jx-d-2: 0 10px 30px rgba(0, 0, 0, .34);
+  --jx-d-3: 0 26px 64px rgba(0, 0, 0, .44);
+
+  /* ── 材质 / Material ────────────────────────────────────────────────────
+     卡片之前是一块纯色矩形，所以看着「普通」。实体感其实来自三样东西，
+     现实里的仪器面板也是这三样：
+       面   斜向渐变，让光有来向，而不是自发光的色块
+       上缘 顶部 1px 的极淡反光，模拟阳极氧化铝被环境光擦到的边
+       托   两级阴影：贴身的一层定位置，扩散的一层定高度
+     ──────────────────────────────────────────────────────────────────── */
+  --jx-face:     linear-gradient(158deg, #131A26 0%, #0C1119 46%, #090E16 100%);
+  --jx-face-lit: linear-gradient(158deg, #1A2231 0%, #0F1723 46%, #0A111B 100%);
+  --jx-face-in:  linear-gradient(158deg, #0F1620 0%, #0A0F17 100%);  /* 内嵌槽，方向相反 */
+
+  --jx-edge-top: inset 0 1px 0 rgba(190, 210, 245, .07);
+  --jx-lift-1:   0 2px 6px rgba(0, 0, 0, .30), 0 12px 28px rgba(0, 0, 0, .32);
+  --jx-lift-2:   0 3px 10px rgba(0, 0, 0, .36), 0 30px 70px rgba(0, 0, 0, .50);
+
+  /* ── 缓动 —— 仪器的运动是「起步快、收尾稳」，不回弹 ──────────────────── */
+  --jx-ease:      cubic-bezier(.22, .75, .25, 1);
+  --jx-ease-out:  cubic-bezier(.2, .8, .3, 1);
+
+  /* ── 排版节奏 ───────────────────────────────────────────────────────── */
+  --jx-track-label: .17em;   /* 大写小标签的字距 */
+  --jx-grid:        68px;    /* 背景栅格间距 */
+
+  /* ── 字号比例尺 / Type scale ────────────────────────────────────────
+     全站字号只从这 7 档里取，不再出现 10.5px / 14.5px 这类随手写的值。
+     大字自带 clamp：桌面命中上限、窄屏自动收，使用处不用再各写一遍。
+     ─────────────────────────────────────────────────────────────── */
+  --jx-fs-1: 12px;                             /* 标签 / 页脚 / 刻度读数 —— 全站下限 */
+  --jx-fs-2: 13px;                             /* chip / 次要说明 */
+  --jx-fs-3: 15px;                             /* 密集正文：卡片描述、列表 */
+  --jx-fs-4: 17px;                             /* 主正文 */
+  --jx-fs-5: clamp(18px, 1.4vw + 8px, 21px);   /* 导语 / 题干 */
+  --jx-fs-6: clamp(28px, 2.4vw + 12px, 40px);  /* 章节 h2 */
+  --jx-fs-7: clamp(38px, 4.2vw + 12px, 68px);  /* 首屏 h1 */
+
+  /* 行高四档 */
+  --jx-lh-tight: 1.14;   /* 首屏 h1 */
+  --jx-lh-snug:  1.32;   /* h2 / h3 */
+  --jx-lh-base:  1.7;    /* 正文 */
+  --jx-lh-loose: 1.85;   /* 导语 */
+
+
+  /* ══════════════════════════════════════════════════════════════════════
+     兼容层 / Legacy aliases
+     三套 CSS 里原有的变量名一律指向上面的令牌。
+     新写样式请直接用 --jx-* ，下面这些只为不重写既有规则而存在。
+     ════════════════════════════════════════════════════════════════════ */
+
+  /* --- styles.css（总站）与 module.css（五个模块）共用 --- */
+  --bg:           var(--jx-ground);
+  --bg-2:         var(--jx-surface);
+  --panel:        var(--jx-glass);
+  --panel-2:      var(--jx-glass-strong);
+  --ink:          var(--jx-body);
+  --muted:        var(--jx-muted);
+  --faint:        var(--jx-faint);
+  --line:         var(--jx-line);
+  --glass:        var(--jx-glass);
+  --glass-strong: var(--jx-glass-strong);
+  --shadow:       var(--jx-d-3);
+
+  /* 原来的霓虹三色 → 收敛到光束色和语义色 */
+  --cyan:  var(--jx-beam);   /* 曾是 #66e8ff 霓虹青 */
+  --green: var(--jx-safe);   /* 曾是 #68f0b3 荧光绿 */
+  --gold:  var(--jx-warn);   /* 曾是 #ffd47d */
+  --rose:  var(--jx-cross);  /* 曾是 #ff6f8f */
+
+  /* --- modules/jiexian-game/style.css（游戏）--- */
+  /* 注意：游戏里 --paper 指的是深色底，不是纸白，沿用其原义 */
+  --ink-soft:    var(--jx-body);
+  --ink-faint:   var(--jx-muted);
+  --paper:       var(--jx-ground);
+  --card:        var(--jx-glass);
+  --accent:      var(--jx-beam);        /* 曾是 #818cf8，本来就是靛蓝，收紧一档 */
+  --accent-soft: var(--jx-beam-soft);
+  --teal:        var(--jx-safe);        /* 曾是 #2dd4bf */
+  --amber:       var(--jx-warn);        /* 曾是 #fbbf24 */
+  --seal:        var(--jx-cross);       /* 曾是 #ef4444 */
+  --serif:       var(--jx-serif);
+}
+
+
+/* ============================================================================
+   全站共用的基础排版口径
+   三套 CSS 原本各自定义标题色和字体栈，这里统一一次。
+   ========================================================================== */
+
+h1, h2, h3, h4 {
+  color: var(--jx-title);
+  text-wrap: balance;
+}
+
+/* 编号、英文小标签、数据读数 —— 仪器语汇的载体 */
+.jx-label {
+  font-family: var(--jx-mono);
+  font-size: .688rem;
+  letter-spacing: var(--jx-track-label);
+  text-transform: uppercase;
+  color: var(--jx-muted);
+}
+
+.jx-idx {
+  font-family: var(--jx-mono);
+  font-weight: 300;
+  color: var(--jx-beam);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* 数字成列时对齐 */
+.jx-nums { font-variant-numeric: tabular-nums; }
+
+/* 键盘焦点：全站统一，任何可聚焦元素都看得见 */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--jx-beam);
+  outline-offset: 2px;
+  border-radius: var(--jx-r-1);
+}
+
+
+/* ============================================================================
+   环境层画布 · 由 assets/fx.js 建出来插到 body 末尾
+   在页面底色（-3）之上、指针环境光（-1）之下。不接收任何指针事件。
+   ========================================================================== */
+
+.jx-fx {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+/* ============================================================================
+   入场 · data-reveal
+   ----------------------------------------------------------------------------
+   元素默认压低 14px、透明；进入视口后由 fx.js 加 .is-in 放出来。
+   data-reveal="2" 表示比同组第一个晚两拍——顺序是内容的一部分，
+   所以延迟按内容的先后给，不是随机错峰。
+
+   隐藏态写在这里是有代价的：JS 挂了内容就出不来。所以
+   ① fx.js 里做了标志位兜底，② 每个页面都带 <noscript> 覆盖。
+   ========================================================================== */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity   .72s var(--jx-ease),
+    transform .72s var(--jx-ease);
+  transition-delay: calc(var(--rv, 0) * 85ms);
+}
+
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; }
+
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

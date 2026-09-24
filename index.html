@@ -4,82 +4,179 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>界线 · AI 时代学术诚信边界实验室</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/tokens.css?v=20260819">
+  <link rel="stylesheet" href="styles.css?v=20260819">
+  <!-- 入场动效把元素默认藏起来，没有 JS 就得原样放出来，不能让内容消失 -->
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
+  <div class="site-beam" id="site-beam" aria-hidden="true"></div>
+  <div class="site-rail" aria-hidden="true"><span>Academic Integrity Lab · 上海交通大学学生自主开发 · v2026.08</span></div>
+
   <header class="shell-header">
     <a class="brand" href="#top" aria-label="返回首页"><span>界</span><i></i><span>线</span></a>
     <nav class="top-nav" aria-label="主导航">
-      <a href="#start">自测</a>
+      <a href="#path">路径</a>
+      <a href="modules/quiz/index.html">自测</a>
       <a href="modules/jiexian-game/index.html">游戏</a>
-      <a href="modules/cases/index.html">案例</a>
-      <a href="modules/policy/index.html">法律</a>
+      <a href="modules/evidence/index.html">证据库</a>
       <a href="modules/pledge/index.html">寄语</a>
       <a href="#feedback">反馈</a>
     </nav>
   </header>
 
   <main id="top">
+
+    <!-- ════════════ 首屏 ════════════ -->
     <section class="hero">
-      <div class="hero-media" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="eyebrow">Academic Integrity Lab</p>
-        <h1>界线：AI 时代学术诚信边界实验室</h1>
-        <p class="hero-lead">AI 能帮你到哪一步？这个问题没有一句话答案，但它有边界。这里用你真实遇到过的处境，把「可以辅助」和「越过了线」一条条拆开讲清楚。</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="modules/quiz/index.html">做 12 题自测 · 约 8 分钟</a>
-          <a class="btn secondary" href="modules/jiexian-game/index.html">进入校园 · 过一个学期</a>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="meta-strip" data-reveal="0">
+            <span class="chip on">系统在线</span>
+            <span class="chip">不登录 · 不收集身份</span>
+            <span class="chip">更新于 2026.08</span>
+          </div>
+
+          <p class="eyebrow" data-reveal="1">Academic Integrity Lab</p>
+          <h1 data-reveal="2">AI 能帮你到<br>哪一步？</h1>
+          <p class="hero-lead" data-reveal="3">
+            这个问题没有一句话答案，但它有边界。这里用你真实遇到过的处境，
+            把「可以辅助」和「越过了线」一条条拆开讲清楚。
+          </p>
+
+          <div class="hero-actions" data-reveal="4">
+            <a class="btn primary" href="modules/quiz/index.html">
+              <span>开始测量</span>
+              <em>12 题 · 约 8 分钟</em>
+            </a>
+            <a class="btn secondary" href="modules/jiexian-game/index.html">
+              <span>进入校园</span>
+              <em>过一个学期</em>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-spec" data-reveal="5">
+          <div class="spec-head">
+            <span class="spec-code">Spec</span>
+            <span class="spec-title">你需要知道的</span>
+          </div>
+          <ul id="principle-list"></ul>
+        </aside>
+      </div>
+
+      <!-- 界线本身：一条被测量的边界 -->
+      <div class="threshold" aria-hidden="true" data-reveal="6">
+        <b class="a">可以辅助 · assisted</b>
+        <i></i>
+        <b class="z">越过了线 · crossed</b>
+      </div>
+    </section>
+
+    <!-- ════════════ 00 校准 ════════════ -->
+    <section id="calibrate" class="section">
+      <div class="shead" data-reveal="0">
+        <span class="s-num">00</span>
+        <div>
+          <span class="s-code">Calibrate / 校准</span>
+          <h2>先测一下你现在的位置</h2>
+          <p>一道题，30 秒。不记录、不计分，答完你就知道该从哪儿开始。</p>
         </div>
       </div>
-      <aside class="hero-panel glass-card">
-        <p class="panel-kicker">你需要知道的</p>
-        <ul id="principle-list"></ul>
-      </aside>
+
+      <div class="cal" id="cal" data-reveal="1">
+        <div class="cal-bar">
+          <span class="cal-scene" id="cal-scene"></span>
+          <span class="cal-step" id="cal-step">未作答</span>
+        </div>
+        <div class="cal-body">
+          <p class="cal-text" id="cal-text"></p>
+          <div class="cal-options" id="cal-options" role="group" aria-label="校准题选项"></div>
+          <div class="cal-result hidden" id="cal-result" tabindex="-1"></div>
+        </div>
+      </div>
     </section>
 
-    <section id="start" class="section">
-      <div class="section-head">
-        <p class="eyebrow">Start Here</p>
-        <h2>从一次判断开始</h2>
-        <p>推荐这个顺序：先测出自己的盲区，再到校园里体验一次选择的代价，最后用真实案例和法规校准。三步都能单独进。</p>
+    <!-- ════════════ 01 主链路 ════════════ -->
+    <section id="path" class="section">
+      <div class="shead" data-reveal="0">
+        <span class="s-num">01</span>
+        <div>
+          <span class="s-code">The Sequence / 主链路</span>
+          <h2>四段，有先后</h2>
+          <p>不是四个并列的入口。每一段都会给你一个「出口」，下一段接着用。从任意一段进都行，但按顺序走收获最大。</p>
+        </div>
       </div>
-      <div id="path-grid" class="path-grid"></div>
+
+      <div class="deck-frame" data-reveal="1">
+        <div class="deck-bar">
+          <span class="deck-code" id="deck-pos">01 / 04</span>
+          <div class="deck-nav">
+            <button type="button" id="deck-prev" aria-label="上一段">‹</button>
+            <button type="button" id="deck-next" aria-label="下一段">›</button>
+          </div>
+        </div>
+        <div class="deck-stage" id="deck-stage" tabindex="0" role="group" aria-label="主链路，可用左右方向键切换">
+          <div class="deck-axis" aria-hidden="true"></div>
+        </div>
+        <div class="deck-rail" id="deck-rail"></div>
+        <p class="deck-hint">← → 切换 · 点击侧卡或下方分段跳转</p>
+      </div>
     </section>
 
-    <section class="signal-band">
-      <div>
-        <p class="eyebrow">Source Backed</p>
-        <h2>每一条都能查到出处</h2>
+    <!-- ════════════ 02 判断依据 ════════════ -->
+    <section id="learn" class="section section--band">
+      <div class="shead" data-reveal="0">
+        <span class="s-num">02</span>
+        <div>
+          <span class="s-code">Boundary Guide / 判断依据</span>
+          <h2>四条底层判断</h2>
+          <p>AI 工具不是原罪。真正的风险来自替代学习成果、虚构来源、隐瞒参与和违反课程规则。</p>
+        </div>
       </div>
-      <p>自测题的判断依据来自 UNESCO、WAME、MLA 的公开规范；案例来自斯坦福董事会、Nature、美国司法部的公开文件；法规是学位法、教育部规章和生成式 AI 暂行办法的原文。链接都在页面上，你可以自己点开对。</p>
+      <div id="guide-list" class="guide-list" data-reveal="1"></div>
     </section>
 
-    <section id="learn" class="section split">
-      <div class="section-head compact">
-        <p class="eyebrow">Boundary Guide</p>
-        <h2>四条底层判断</h2>
-        <p>AI 工具不是原罪，真正的风险来自替代学习成果、虚构来源、隐瞒参与和违反课程规则。</p>
+    <!-- ════════════ 03 出处 ════════════ -->
+    <section id="source" class="section section--band">
+      <div class="shead" data-reveal="0">
+        <span class="s-num">03</span>
+        <div>
+          <span class="s-code">Source Backed / 出处</span>
+          <h2>每一条都能查到出处</h2>
+        </div>
       </div>
-      <div id="guide-list" class="guide-list"></div>
+      <div class="source-band" data-reveal="1">
+        <p>
+          自测题的判断依据来自 UNESCO、WAME、MLA 的公开规范；案例来自斯坦福董事会、Nature、
+          美国司法部的公开文件；法规是学位法、教育部规章和生成式 AI 暂行办法的原文。
+          <strong>链接都在页面上，你可以自己点开对。</strong>
+        </p>
+        <ul class="source-tags">
+          <li>UNESCO</li>
+          <li>WAME</li>
+          <li>MLA</li>
+          <li>Nature</li>
+          <li>US DOJ</li>
+          <li>学位法</li>
+          <li>教育部规章</li>
+        </ul>
+      </div>
     </section>
 
-    <section id="modules" class="section">
-      <div class="section-head">
-        <p class="eyebrow">Explore</p>
-        <h2>五个板块</h2>
-        <p>从哪个进都行。想快就先做自测，想沉浸就直接进校园。</p>
+    <!-- ════════════ 04 反馈 ════════════ -->
+    <section id="feedback" class="section">
+      <div class="shead" data-reveal="0">
+        <span class="s-num">04</span>
+        <div>
+          <span class="s-code">Anonymous Feedback / 匿名反馈</span>
+          <h2>匿名反馈与调研</h2>
+          <p data-notice="feedbackIntro"></p>
+        </div>
       </div>
-      <div id="module-grid" class="module-grid"></div>
-    </section>
 
-    <section id="feedback" class="section feedback-section">
-      <div class="section-head">
-        <p class="eyebrow">Anonymous Feedback</p>
-        <h2>匿名反馈与调研</h2>
-        <p data-notice="feedbackIntro"></p>
-      </div>
-      <form id="feedback-form" class="feedback-form glass-card">
+      <form id="feedback-form" class="feedback-form" data-reveal="1">
         <input class="hp-field" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true">
         <div class="form-grid">
           <label>年级段
@@ -107,7 +204,7 @@
           <span data-notice="feedbackConsent"></span>
         </label>
         <div class="form-actions">
-          <button class="btn primary" type="submit">提交匿名反馈</button>
+          <button class="btn primary" type="submit"><span>提交匿名反馈</span></button>
           <span id="feedback-status" class="form-status"></span>
         </div>
       </form>
@@ -119,9 +216,11 @@
     <span>上海交通大学学生自主开发 · 本站为学习参考，具体以学校和课程的正式规定为准</span>
   </footer>
 
-  <script src="data/site.config.js"></script>
-  <script src="data/collection.config.js"></script>
-  <script src="modules/shared/submit.js"></script>
-  <script src="app.js"></script>
+  <script src="data/site.config.js?v=20260819"></script>
+  <script src="data/collection.config.js?v=20260819"></script>
+  <script src="modules/shared/submit.js?v=20260819"></script>
+  <script src="app.js?v=20260819"></script>
+  <!-- 放在最后：入场要能看到 app.js 动态渲染出来的卡片 -->
+  <script src="assets/fx.js?v=20260819"></script>
 </body>
 </html>

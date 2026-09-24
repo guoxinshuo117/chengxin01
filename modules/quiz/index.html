@@ -4,24 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI 自测 · 界线</title>
-  <link rel="stylesheet" href="../shared/module.css">
+  <link rel="stylesheet" href="../../assets/tokens.css?v=20260819">
+  <link rel="stylesheet" href="../shared/module.css?v=20260819">
+  <!-- 入场动效把元素默认藏起来，没有 JS 就得原样放出来，不能让内容消失 -->
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+  <div class="site-bg" aria-hidden="true"></div>
+  <div class="site-beam" id="site-beam" aria-hidden="true"></div>
+  <div class="site-rail" aria-hidden="true"><span>Measure · 测量 · 界线</span></div>
+
   <main class="module-shell">
     <header class="module-topbar">
       <a class="brand-mini" href="../../index.html"><span>界</span><i></i><span>线</span></a>
       <nav class="nav-actions">
-        <a class="nav-pill" href="../../index.html#modules">返回总站</a>
+        <a class="nav-pill" href="../../index.html#path">返回主链路</a>
         <a class="nav-pill" href="../jiexian-game/index.html">互动游戏</a>
       </nav>
     </header>
-    <section class="module-hero">
-      <p class="eyebrow">Source-backed Quiz</p>
-      <h1>AI 使用 12 题权威自测</h1>
-      <p class="lead">12 道来自真实校园处境的情景题，依据 UNESCO、WAME、MLA 和教育部公开规范设计。答题时不给提示——答完再逐题回看每个选项的取舍和依据来源。</p>
+
+    <section class="module-hero" data-reveal="0">
+      <div class="mh-pos">
+        <span class="mh-idx">01</span>
+        <span class="mh-of">/ 04</span>
+      </div>
+      <div>
+        <span class="mh-code">Measure <b>测量</b></span>
+        <h1>12 题自测</h1>
+        <p class="lead">12 道来自真实校园处境的情景题，依据 UNESCO、WAME、MLA 和教育部公开规范设计。答题时不给提示——答完再逐题回看每个选项的取舍和依据来源。</p>
+        <p class="mh-out">→ 这一段的出口：你的盲区在哪</p>
+      </div>
     </section>
 
-    <section class="quiz-layout">
+    <section class="quiz-layout" data-reveal="1">
       <aside id="quiz-intro" class="quiz-panel">
         <h2>开始前</h2>
         <p data-notice="quizIntro"></p>
@@ -77,11 +92,23 @@
         <div id="quiz-review" class="quiz-review"></div>
       </section>
     </section>
+
+    <nav class="chain-next" data-reveal="1">
+      <a href="../jiexian-game/index.html">
+        <span>
+          <span class="cn-label">下一段 · Next</span>
+          <span class="cn-title">02 代入 — 在校园地图上过完一个学期</span>
+        </span>
+        <span class="cn-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
   </main>
-  <script src="../../content/published/questions.js"></script>
-  <script src="../../data/collection.config.js"></script>
-  <script src="../shared/submit.js"></script>
-  <script src="../shared/module.js"></script>
-  <script src="module.js"></script>
+  <script src="../../content/published/questions.js?v=20260819"></script>
+  <script src="../../data/collection.config.js?v=20260819"></script>
+  <script src="../shared/submit.js?v=20260819"></script>
+  <script src="../shared/module.js?v=20260819"></script>
+  <script src="module.js?v=20260819"></script>
+  <!-- 放在最后：入场要能看到 module.js 动态渲染出来的卡片 -->
+  <script src="../../assets/fx.js?v=20260819"></script>
 </body>
 </html>

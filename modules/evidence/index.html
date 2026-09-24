@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>证据库 · 界线</title>
+  <link rel="stylesheet" href="../../assets/tokens.css?v=20260819">
+  <link rel="stylesheet" href="../shared/module.css?v=20260819">
+  <!-- 入场动效把元素默认藏起来，没有 JS 就得原样放出来，不能让内容消失 -->
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <div class="site-bg" aria-hidden="true"></div>
+  <div class="site-beam" id="site-beam" aria-hidden="true"></div>
+  <div class="site-rail" aria-hidden="true"><span>Evidence · 取证 · 界线</span></div>
+
+  <main class="module-shell">
+    <header class="module-topbar">
+      <a class="brand-mini" href="../../index.html"><span>界</span><i></i><span>线</span></a>
+      <nav class="nav-actions">
+        <a class="nav-pill" href="../../index.html#path">返回主链路</a>
+        <a class="nav-pill" href="../quiz/index.html">AI 自测</a>
+      </nav>
+    </header>
+
+    <section class="module-hero" data-reveal="0">
+      <div class="mh-pos">
+        <span class="mh-idx">03</span>
+        <span class="mh-of">/ 04</span>
+      </div>
+      <div>
+        <span class="mh-code">Evidence <b>取证</b></span>
+        <h1>每条判断的出处</h1>
+        <p class="lead">前面那些「这样算不算越线」的判断，依据都在这里。法规告诉你线画在哪，案例告诉你越过去会怎样——放在同一层，因为对你来说这不是两件事。默认按「先规则、后后果」排列，也可以只看其中一类。</p>
+        <p class="mh-out">→ 这一段的出口：每条判断都能追到原始出处</p>
+      </div>
+    </section>
+
+    <div class="ev-bar" data-reveal="1">
+      <div class="ev-filters" id="ev-filters" role="group" aria-label="按类型筛选"></div>
+      <span class="ev-count" id="ev-count"></span>
+    </div>
+
+    <section id="evidence-grid" class="module-grid"></section>
+
+    <p class="schema-note">法规条文可能修订，以官方发布的最新版本为准；课程和考核的具体要求以任课教师说明为准。案例均为已公开报道的国际或机构级事件，不涉及本校未公开处分记录。</p>
+
+    <nav class="chain-next" data-reveal="1">
+      <a href="../pledge/index.html">
+        <span>
+          <span class="cn-label">下一段 · Next</span>
+          <span class="cn-title">04 留痕 — 写下你自己认的那条界线</span>
+        </span>
+        <span class="cn-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../../content/published/cases.js?v=20260819"></script>
+  <script src="../../content/published/policies.js?v=20260819"></script>
+  <script src="../shared/module.js?v=20260819"></script>
+  <script src="module.js?v=20260819"></script>
+  <!-- 放在最后：入场要能看到 module.js 动态渲染出来的卡片 -->
+  <script src="../../assets/fx.js?v=20260819"></script>
+</body>
+</html>

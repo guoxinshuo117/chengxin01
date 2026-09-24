@@ -4,21 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>留言寄语 · 界线</title>
-  <link rel="stylesheet" href="../shared/module.css">
+  <link rel="stylesheet" href="../../assets/tokens.css?v=20260819">
+  <link rel="stylesheet" href="../shared/module.css?v=20260819">
+  <!-- 入场动效把元素默认藏起来，没有 JS 就得原样放出来，不能让内容消失 -->
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+  <div class="site-bg" aria-hidden="true"></div>
+  <div class="site-beam" id="site-beam" aria-hidden="true"></div>
+  <div class="site-rail" aria-hidden="true"><span>Inscribe · 留痕 · 界线</span></div>
+
   <main class="module-shell">
     <header class="module-topbar">
       <a class="brand-mini" href="../../index.html"><span>界</span><i></i><span>线</span></a>
       <nav class="nav-actions">
-        <a class="nav-pill" href="../../index.html#modules">返回总站</a>
-        <a class="nav-pill" href="../quiz/index.html">AI 自测</a>
+        <a class="nav-pill" href="../../index.html#path">返回主链路</a>
+        <a class="nav-pill" href="../evidence/index.html">证据库</a>
       </nav>
     </header>
-    <section class="module-hero">
-      <p class="eyebrow">Message Wall</p>
-      <h1>留言寄语墙</h1>
-      <p class="lead" data-notice="pledgeIntro"></p>
+
+    <section class="module-hero" data-reveal="0">
+      <div class="mh-pos">
+        <span class="mh-idx">04</span>
+        <span class="mh-of">/ 04</span>
+      </div>
+      <div>
+        <span class="mh-code">Inscribe <b>留痕</b></span>
+        <h1>写下你的界线</h1>
+        <p class="lead" data-notice="pledgeIntro"></p>
+        <p class="mh-out">→ 这一段的出口：留给后来的人</p>
+      </div>
     </section>
 
     <section class="pledge-compose">
@@ -53,10 +68,22 @@
     </section>
 
     <section id="pledge-grid" class="pledge-wall"></section>
+
+    <nav class="chain-next" data-reveal="1">
+      <a href="../../index.html#feedback">
+        <span>
+          <span class="cn-label">走完了 · Complete</span>
+          <span class="cn-title">回总站留一条反馈 — 哪些边界你还是拿不准？</span>
+        </span>
+        <span class="cn-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
   </main>
-  <script src="../../data/collection.config.js"></script>
-  <script src="../shared/submit.js"></script>
-  <script src="../shared/module.js"></script>
-  <script src="module.js"></script>
+  <script src="../../data/collection.config.js?v=20260819"></script>
+  <script src="../shared/submit.js?v=20260819"></script>
+  <script src="../shared/module.js?v=20260819"></script>
+  <script src="module.js?v=20260819"></script>
+  <!-- 放在最后：入场要能看到 module.js 动态渲染出来的卡片 -->
+  <script src="../../assets/fx.js?v=20260819"></script>
 </body>
 </html>

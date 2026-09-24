@@ -1,3 +1,13 @@
+// 跟随指针的环境光，与总站一致。尊重「减少动态效果」的系统设置。
+(function bindBeam() {
+  const beam = document.getElementById("site-beam");
+  if (!beam || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  window.addEventListener("pointermove", event => {
+    beam.style.setProperty("--px", (event.clientX / window.innerWidth * 100) + "%");
+    beam.style.setProperty("--py", (event.clientY / window.innerHeight * 100) + "%");
+  }, { passive: true });
+})();
+
 window.ModuleKit = {
   escapeHTML(value) {
     return String(value || "").replace(/[&<>"']/g, ch => ({
